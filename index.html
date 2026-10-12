@@ -168,7 +168,7 @@
   body.proj .panel{position:fixed;inset:0;border:none;border-radius:0;background:var(--projBg);overflow:hidden}
   body.proj .pbody{position:fixed;left:10px;top:52px;right:auto;bottom:auto;padding:0;width:var(--projW,calc(100vw - 20px));height:var(--projH,calc(100vh - 62px))}
   body.proj #results{height:100%}
-  /* rows and cards hug their names — leftover space goes between the cards,
+  /* rows and cards hug their names; leftover space goes between the cards,
      never inside them */
   body.proj .groups{gap:10px;height:100%;grid-auto-rows:min-content;align-items:start;align-content:start}
   body.proj .gcard{border:none}
@@ -195,6 +195,14 @@
   .radios{display:flex;flex-direction:column;gap:7px;margin:12px 0 4px;font-size:13.5px}
   .radios label{display:flex;gap:8px;align-items:center;cursor:pointer}
   .mbtns{display:flex;gap:9px;justify-content:flex-end;margin-top:16px;align-items:center}
+  .acctbtn{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .amf{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:12px}
+  .amf input{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;font-size:15px;font-weight:400;color:var(--ink)}
+  .amf input:focus{outline:none;border-color:var(--accent)}
+  .amerr{color:#b42318;font-weight:600;font-size:13.5px;min-height:18px}
+  .amswitch{text-align:center;margin:14px 0 0!important}
+  .amswitch a{color:var(--accent);font-weight:600}
+  .ampick{display:flex;flex-direction:column;gap:9px;margin-top:6px}
 
   /* appearance panel */
   .sheet.wide{width:min(680px,100%)}
@@ -342,6 +350,7 @@
     <button class="iconbtn" id="themeBtn" title="Colours and fonts">Appearance</button>
     <button class="iconbtn" id="projBtn">Projector view</button>
     <button class="iconbtn" id="printBtn">Print</button>
+    <button class="iconbtn acctbtn" id="acctBtn">Sign in</button>
     <button class="iconbtn" id="saveBtn" title="Download a copy of this page with your rosters in it (insurance)">Backup&nbsp;&darr;</button>
     <button class="iconbtn" id="loadBtn" title="Load rosters from a backup">Restore&nbsp;&uarr;</button>
     <input type="file" id="fileIn" accept=".html,.json" style="display:none">
@@ -351,9 +360,10 @@
 </header>
 
 <div class="warnbar hide" id="newSiteWarn"></div>
+<div class="warnbar hide" id="syncWarn"></div>
 <div class="warnbar hide" id="photoWarn"></div>
 <div class="warnbar hide" id="storeWarn">
-  <b>Heads up —</b> this browser won't let the page remember anything, so your edits will
+  <b>Heads up:</b> this browser won't let the page remember anything, so your edits will
   disappear when you close the tab. This happens when the page is opened straight from a
   file on your computer. Open it from its web address instead, or press
   <b>Backup&nbsp;&darr;</b> before you leave.
@@ -458,7 +468,7 @@
       </div>
       <div class="drop" id="dropZone">
         <b>Drop student photos here</b>
-        The file name becomes the student's name &mdash; <code>Izabella.jpg</code> &rarr; Izabella
+        The file name becomes the student's name: <code>Izabella.jpg</code> &rarr; Izabella
       </div>
       <div class="plist" id="pList"></div>
     </section>
@@ -540,11 +550,42 @@
   </div>
 </div>
 
+<!-- sign-in modal: the same account as Surge Showdown, so rosters show up on every computer -->
+<div class="modal" id="acctModal">
+  <div class="sheet" style="width:min(440px,100%)">
+    <div id="amSignIn">
+      <h3 id="amTitle">Sign in</h3>
+      <p id="amIntro"></p>
+      <form id="amForm">
+        <label class="amf">Username<input id="amUser" autocomplete="username" maxlength="60" placeholder="Same as Surge Showdown"></label>
+        <label class="amf">Password<input id="amPass" type="password" autocomplete="current-password" maxlength="200"></label>
+        <label class="amf hide" id="amPass2Wrap">Type the password again<input id="amPass2" type="password" autocomplete="new-password" maxlength="200"></label>
+        <div class="amerr" id="amErr" role="alert"></div>
+        <div class="mbtns"><button type="button" class="btn" id="amCancel">Cancel</button><button type="submit" class="btn primary" id="amGo">Sign in</button></div>
+      </form>
+      <p class="amswitch" id="amSwitch"></p>
+    </div>
+    <div id="amPick" class="hide">
+      <h3>Which rosters should this computer use?</h3>
+      <p>Your account already has rosters, last saved <b id="amWhen"></b>. This computer has different ones.</p>
+      <div class="ampick">
+        <button class="btn primary" id="amUseCloud">Use my account's rosters</button>
+        <button class="btn" id="amUseLocal">Use this computer's rosters (they replace the account's)</button>
+      </div>
+    </div>
+    <div id="amInfo" class="hide">
+      <h3>Signed in as <span id="amWho"></span></h3>
+      <p>Your rosters, photos and colours save to your account, so they show up on any computer you sign in on. Changes made on another computer show up here within a minute.</p>
+      <div class="mbtns"><button class="btn" id="amOut">Sign out on this computer</button><button class="btn primary" id="amDone">Done</button></div>
+    </div>
+  </div>
+</div>
+
 <!-- paste modal -->
 <div class="modal" id="pasteModal">
   <div class="sheet">
     <h3>Paste a class list</h3>
-    <p>One student per line. To set a keep-apart number, put it after a comma or a tab &mdash;
+    <p>One student per line. To set a keep-apart number, put it after a comma or a tab,
        for example <code>Maria, 2</code>. Pasting a column straight out of your spreadsheet works too.</p>
     <textarea id="pasteBox" placeholder="Ashley, 99&#10;Daniel, 99&#10;Ale&#10;Ally&#10;Axel, 3"></textarea>
     <div class="radios">
@@ -560,7 +601,7 @@
 
 <script>
 /* ============================================================
-   DATA — rosters imported from "Groups 202526.xlsx".
+   DATA: rosters imported from "Groups 202526.xlsx".
    tier = the "keep apart" number. Students sharing a non-empty
    tier are pushed into different groups.
    ============================================================ */
@@ -1461,7 +1502,7 @@ const SEED_DATA = /*<DATA>*/{
 
 /* A pristine copy of this file, grabbed before anything is rendered.
    "Save" rewrites the roster block inside it and hands the whole page back
-   as a download — so the saved file IS the app, with the rosters built in.
+   as a download, so the saved file IS the app, with the rosters built in.
    No reliance on browser storage, which some browsers block for local files. */
 const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const MARK_A = '/*<'+'DATA>*/', MARK_B = '/*<'+'/DATA>*/';
@@ -1476,6 +1517,15 @@ let state = store.get() || structuredClone(SEED_DATA);
 if(!state.classes || !state.classes.length) state = structuredClone(SEED_DATA);
 let active = Math.min(Math.max(0, state.active|0), state.classes.length-1);
 let lastGroups = null;
+
+/* Signed in (optional): the same username and password as Surge Showdown. Rosters, photos
+   and colours are then also saved to that account, so every computer shows the same thing. */
+const ACCT_API = 'https://surge-showdown.placerita.workers.dev/surge/api/account';
+const ACCT_APP = 'groupmaker', AKEY = 'classtools.account.v1';
+let acct = (()=>{ try{ return JSON.parse(localStorage.getItem(AKEY)) }catch(e){ return null } })();   // { user, token, rev }
+let acctMode = 'login', pendingCloud = null;
+let pushTimer = null, pushing = false, pushAgain = false, pulling = false;
+const photoQueue = new Set();           // photos still to send to the account
 
 const $ = id => document.getElementById(id);
 const cls = () => state.classes[active];
@@ -1508,6 +1558,7 @@ function save(){                        // called after every edit
   if(storageOK) flash('Saved'); else markState();
   showEdited();
   updateNewSiteWarn();
+  cloudSoon();                          // signed in: also save to the account
 }
 
 /* Saved data lives in this browser on this computer and does not travel
@@ -1525,9 +1576,10 @@ function showEdited(){
   else if(days<7) txt='Edited '+d.toLocaleDateString([],{weekday:'short'})+' '+time;
   else txt='Edited '+d.toLocaleDateString([],{month:'short',day:'numeric'});
   el.textContent=txt;
-  el.classList.toggle('stale', days>=1);
-  el.title='This computer\'s copy was last changed '+d.toLocaleString()+
-           '.\nRosters, photos and colours are stored per computer — another machine has its own copy.';
+  el.classList.toggle('stale', days>=1 && !acct);
+  el.title=acct ? 'Last changed '+d.toLocaleString()+'.\nSigned in: rosters, photos and colours save to your account and show up on every computer.'
+               : 'This computer\'s copy was last changed '+d.toLocaleString()+
+                 '.\nRosters, photos and colours are stored per computer. Another machine has its own copy. Sign in to keep them on every computer.';
 }
 
 function buildHtml(){
@@ -1551,7 +1603,7 @@ function downloadHtml(){
   flash('Backup saved ('+Math.round(html.length/1024)+' KB)');
 }
 
-/* a backup carries its photos inline — move them into storage on first load */
+/* a backup carries its photos inline; move them into storage on first load */
 async function importSeedPhotos(src){
   if(!src || !src.photos) return;
   for(const [id,data] of Object.entries(src.photos)) await photoPut(id,data);
@@ -1569,7 +1621,7 @@ const PHOTO_MAX = 340, photos = new Map(), PKEY = 'classtools.photos.v1';
 let mirrorOK = true, mirrorTimer = null;
 
 /* Browsers treat IndexedDB as disposable and can clear it whenever they feel
-   like reclaiming space — which is exactly how a class's photos vanish
+   like reclaiming space, which is exactly how a class's photos vanish
    overnight while the rosters survive. So: keep a second copy in the same
    store as the rosters (a shrunk photo is only ~4 KB, so a whole school of
    them still fits), and ask the browser to stop evicting us. */
@@ -1609,9 +1661,10 @@ async function photoLoadAll(){
     });
   }catch(e){}
 }
-async function photoPut(id,dataUrl){
+async function photoPut(id,dataUrl,fromCloud){
   photos.set(id,dataUrl);
   photosMirrorSoon();
+  if(!fromCloud) cloudPhotoPut(id);     // signed in: send it to the account too
   try{ const db=await pdb(); await new Promise((res,rej)=>{
     const t=db.transaction('photos','readwrite'); t.objectStore('photos').put(dataUrl,id);
     t.oncomplete=res; t.onerror=()=>rej(t.error); }); }catch(e){}
@@ -1619,6 +1672,7 @@ async function photoPut(id,dataUrl){
 async function photoDel(id){
   photos.delete(id);
   photosMirrorSoon();
+  cloudPhotoDel(id);
   try{ const db=await pdb(); await new Promise((res,rej)=>{
     const t=db.transaction('photos','readwrite'); t.objectStore('photos').delete(id);
     t.oncomplete=res; t.onerror=()=>rej(t.error); }); }catch(e){}
@@ -1644,9 +1698,12 @@ function updateNewSiteWarn(){
   bar.className='warnbar';
   bar.innerHTML='<b>This web address has nothing saved yet:</b> <code>'+escapeHtml(location.host)+'</code>. '+
     'If you have used Class Tools before, your rosters, photos and colours are stored under the address you '+
-    'used then &mdash; not this one. Open that address, or load a backup file here. '+
+    'used then, not this one. Open that address, or load a backup file here. '+
+    (acct ? '' : 'If you saved them to your account, sign in. ')+
+    (acct ? '' : '<button class="btn sm" id="nsSignIn">Sign in</button> ')+
     '<button class="btn sm" id="nsRestore">Restore from backup</button> '+
     '<button class="btn sm" id="nsOk">This is a new setup</button>';
+  if($('nsSignIn')) $('nsSignIn').onclick=()=>openAcct('login');
   $('nsRestore').onclick=()=>$('fileIn').click();
   $('nsOk').onclick=()=>{ state.freshDismissed=true; save(); updateNewSiteWarn(); };
 }
@@ -1783,7 +1840,7 @@ function renderPicker(){
     nm.onchange=()=>{ save(); renderPicker(); renderRoster(); };
     row.appendChild(nm);
     const ab=document.createElement('input'); ab.type='checkbox'; ab.className='chk'; ab.checked=!!s.absent;
-    ab.title='Absent — leave out of the draw';
+    ab.title='Absent: leave out of the draw';
     ab.onchange=()=>{ s.absent=ab.checked; save(); renderPicker(); renderRoster(); renderMeta(); };
     row.appendChild(ab);
     const del=document.createElement('button'); del.className='del'; del.innerHTML='&times;'; del.title='Remove '+s.name;
@@ -1795,7 +1852,7 @@ function renderPicker(){
   $('pCount').textContent = c.students.length+' student'+(c.students.length===1?'':'s')+
     '  ·  '+c.students.filter(s=>s.photo&&photos.has(s.photo)).length+' with photos';
 
-  // stage — only students still waiting to be called are on screen
+  // stage: only students still waiting to be called are on screen
   const grid=$('faceGrid'); grid.innerHTML=''; faceMap.clear();
   left.forEach(s=>{
     const f=faceFor(s,true);
@@ -1885,7 +1942,7 @@ function showWinner(s){
   const nm=document.createElement('div'); nm.className='winname'; nm.textContent=s.name; card.appendChild(nm);
   $('winRemove').checked=true;
   $('winWrap').classList.add('on');
-  // must be visible before measuring — shrink long names to fit the card
+  // must be visible before measuring; shrink long names to fit the card
   const base=parseFloat(getComputedStyle(nm).fontSize)||60;
   fitText(nm, base, Math.round(base*0.34));
 }
@@ -1975,7 +2032,7 @@ function renderRoster(){
     const td1=document.createElement('td'); td1.className='colchk';
     const ck=document.createElement('input');
     ck.type='checkbox'; ck.className='chk'; ck.checked=!!s.absent;
-    ck.title='Absent today — leave out of groups';
+    ck.title='Absent today: leave out of groups';
     ck.onchange=()=>{ s.absent=ck.checked; save(); renderRoster(); renderMeta(); };
     td1.appendChild(ck);
 
@@ -2077,7 +2134,7 @@ function renderGroups(animate){
     card.append(h,ul); wrap.appendChild(card);
   });
   box.innerHTML=''; box.appendChild(wrap);
-  $('printHead').textContent=(cls().name||'Class')+' — '+groupWord().toLowerCase()+'s';
+  $('printHead').textContent=(cls().name||'Class')+': '+groupWord().toLowerCase()+'s';
   fitProjector();
 }
 
@@ -2089,7 +2146,7 @@ const PROJ_COLS = 4;          // groups across the projector screen (8 groups ->
 /* Does everything fit at the current font size?
    Every measurement here uses offsetTop/offsetHeight rather than
    scrollHeight or getBoundingClientRect: those two fold in CSS transforms,
-   and the pop-in animation briefly scales each name down — which made the
+   and the pop-in animation briefly scales each name down, which made the
    content look like it fitted when it didn't.                            */
 function projFits(wrap){
   for(const li of wrap.querySelectorAll('.glist li'))
@@ -2108,7 +2165,7 @@ function projFits(wrap){
 }
 /* The visible area. Inside an embedded preview the frame can report a
    viewport far bigger than what the person can actually see, so clamp to the
-   physical screen too — otherwise cards run off the bottom or the right.  */
+   physical screen too; otherwise cards run off the bottom or the right.  */
 function projBox(){
   const el = document.documentElement;
   const vw = window.innerWidth  || el.clientWidth;
@@ -2133,7 +2190,7 @@ function fitProjector(){
   const cols=Math.min(PROJ_COLS, lastGroups.length);
   wrap.style.gridTemplateColumns='repeat('+cols+',1fr)';
 
-  // Largest font that still fits the grid — shrink as far as needed.
+  // Largest font that still fits the grid; shrink as far as needed.
   let lo=10, hi=150;
   for(let i=0;i<10;i++){
     const mid=(lo+hi)/2;
@@ -2339,7 +2396,7 @@ function parseList(txt){
     const p=l.split(/\t|,|;|\s{2,}|\s\|\s/);
     let name=(p[0]||'').trim();
     let tier=(p[1]||'').trim();
-    // "2 Maria" — a leading number is a keep-apart code, not a name
+    // "2 Maria": a leading number is a keep-apart code, not a name
     if(!tier){ const m=name.match(/^(\d{1,3})[.)]?\s+(.+)$/); if(m){ tier=m[1]; name=m[2].trim(); } }
     if(!name) return null;
     if(/^(name|names?|student|students)$/i.test(name)) return null;   // skip a header row
@@ -2381,6 +2438,196 @@ $('copyBtn').onclick=()=>{
   );
 };
 
+/* ================= SIGN IN: rosters on every computer =================
+   Signed out, everything stays in this browser, as before. Signed in, every save
+   also goes to the account (after a 1.5 second pause, so typing doesn't send each
+   letter), and this page picks up changes made on another computer when it opens,
+   when you come back to it, and once a minute. */
+function keepAcct(){ try{ acct ? localStorage.setItem(AKEY,JSON.stringify(acct)) : localStorage.removeItem(AKEY); }catch(e){} }
+async function acctCall(action, extra, who){
+  who = who || acct || {};
+  let r, j = {};
+  try{
+    r = await fetch(ACCT_API, { method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify(Object.assign({ action, user: who.user, token: who.token, app: ACCT_APP }, extra || {})) });
+  }catch(e){ throw new Error("Couldn't reach your account. Check the internet connection and try again."); }
+  try{ j = await r.json(); }catch(e){}
+  if(!r.ok){ const err = new Error(j.error || 'Something went wrong. Try again.'); err.status = r.status; err.body = j; err.signedOut = !!j.signedOut; throw err; }
+  return j;
+}
+/* what goes to the account: rosters and settings (photos go one by one) */
+function cloudCopy(){ const c = Object.assign({}, state, { active }); delete c.photos; return c; }
+const usedPhotoIds = () => [...new Set(state.classes.flatMap(c => (c.students || []).map(s => s.photo)).filter(Boolean))];
+
+function paintAcctBtn(){
+  const b = $('acctBtn');
+  b.textContent = acct ? '☁ ' + acct.user : 'Sign in';
+  b.title = acct ? 'Signed in: rosters, photos and colours save to your account' : 'Sign in to keep your rosters, photos and colours on every computer';
+}
+function syncWarn(html){
+  const bar = $('syncWarn');
+  if(!html){ bar.className = 'warnbar hide'; return; }
+  bar.className = 'warnbar';
+  bar.innerHTML = html + ' <button class="btn sm" id="swOk">OK</button>';
+  $('swOk').onclick = () => syncWarn('');
+}
+
+function cloudSoon(){
+  if(!acct) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(cloudPush, 1500);
+}
+async function cloudPush(force){
+  clearTimeout(pushTimer); pushTimer = null;
+  if(!acct) return;
+  if(pushing){ pushAgain = true; return; }
+  pushing = true;
+  try{
+    const r = await acctCall('appPut', { data: cloudCopy(), base: acct.rev || 0, force: !!force });
+    acct.rev = r.rev; keepAcct();
+    flash('Saved to account');
+    flushPhotos();
+  }catch(e){
+    if(e.status === 409 && e.body && e.body.data){
+      // another computer saved first: show its version (this computer's last change is not kept)
+      adoptCloud(e.body);
+      syncWarn('<b>Your rosters were changed on another computer,</b> so this page now shows those. Check your last change here and make it again if it is missing.');
+    }else if(e.signedOut) signedOutHere(true);
+    else { markState('Not saved online', 'dirty'); pushTimer = setTimeout(cloudPush, 20000); }   // try again soon
+  }
+  pushing = false;
+  if(pushAgain){ pushAgain = false; cloudPush(); }
+}
+async function cloudPull(){
+  if(!acct || pulling || pushing || pushTimer || pendingCloud) return;   // never pull over changes that haven't gone up yet
+  pulling = true;
+  try{
+    const r = await acctCall('appGet', { have: acct.rev || 0 });
+    if(r.same) fetchMissingPhotos();
+    else if(!r.data) cloudPush(true);                    // the account has nothing yet: send this computer's
+    else if(!pushing && !pushTimer) adoptCloud(r);
+  }catch(e){ if(e.signedOut) signedOutHere(true); }
+  pulling = false;
+}
+function adoptCloud(r){
+  acct.rev = r.rev; keepAcct();
+  const d = r.data;
+  if(!d || !Array.isArray(d.classes) || !d.classes.length) return;
+  state = d;
+  active = Math.min(Math.max(0, active|0), state.classes.length-1); state.active = active;
+  lastGroups = null;
+  storageOK = store.set(state);
+  applyTheme(); renderAll(); renderPicker();
+  showEdited(); updateNewSiteWarn(); updatePhotoWarn();
+  fetchMissingPhotos();
+}
+async function fetchMissingPhotos(){
+  const need = usedPhotoIds().filter(id => !photos.has(id));
+  if(!acct || !need.length) return;
+  for(let i = 0; i < need.length; i += 40){
+    let r; try{ r = await acctCall('fileGet', { ids: need.slice(i, i+40) }); }catch(e){ break; }
+    for(const [id, data] of Object.entries(r.files || {})) await photoPut(id, data, true);
+  }
+  photosMirror(); renderAll(); renderPicker(); updatePhotoWarn();
+}
+function cloudPhotoPut(id){ if(acct){ photoQueue.add(id); flushPhotos(); } }
+function cloudPhotoDel(id){ photoQueue.delete(id); if(acct) acctCall('fileDel', { ids: [id] }).catch(()=>{}); }
+let flushing = false;
+async function flushPhotos(){
+  if(flushing || !acct) return;
+  flushing = true;
+  for(const id of [...photoQueue]){
+    const data = photos.get(id);
+    if(data){ try{ await acctCall('filePut', { id, value: data }); }catch(e){ if(e.status !== 400) break; } }   // offline: try again with the next save
+    photoQueue.delete(id);
+  }
+  flushing = false;
+}
+/* everything on this computer goes up to the account (first sign-in, or "use this computer's rosters") */
+async function sendEverything(serverIds){
+  const r = await acctCall('appPut', { data: cloudCopy(), force: true });
+  acct.rev = r.rev; keepAcct();
+  sendMissing(serverIds);
+}
+/* photos this computer has that the account doesn't */
+function sendMissing(serverIds){
+  const have = new Set(serverIds || []);
+  usedPhotoIds().filter(id => photos.has(id) && !have.has(id)).forEach(id => photoQueue.add(id));
+  flushPhotos();
+}
+
+function openAcct(mode){
+  acctMode = mode;
+  const create = mode === 'create';
+  $('amSignIn').classList.remove('hide'); $('amPick').classList.add('hide'); $('amInfo').classList.add('hide');
+  $('amTitle').textContent = create ? 'Create an account' : 'Sign in';
+  $('amIntro').textContent = create
+    ? 'Pick a username and password, and write them down: there is no password reset. If you already made an account in Surge Showdown, click Sign in below and use that one.'
+    : 'Use the same username and password as Surge Showdown. Your rosters, photos and colours then show up on any computer you sign in on.';
+  $('amPass2Wrap').classList.toggle('hide', !create);
+  $('amPass').autocomplete = create ? 'new-password' : 'current-password';
+  $('amGo').textContent = create ? 'Create account' : 'Sign in';
+  $('amSwitch').innerHTML = create ? 'Already have an account? <a href="#" data-am="login">Sign in</a>'
+                                   : 'No account yet? <a href="#" data-am="create">Create one</a>';
+  $('amErr').textContent = ''; $('amPass').value = ''; $('amPass2').value = '';
+  $('acctModal').classList.add('on');
+  setTimeout(() => ($('amUser').value ? $('amPass') : $('amUser')).focus(), 50);
+}
+function closeAcct(){ $('acctModal').classList.remove('on'); }
+function showAcctInfo(){
+  $('amSignIn').classList.add('hide'); $('amPick').classList.add('hide'); $('amInfo').classList.remove('hide');
+  $('amWho').textContent = acct.user;
+  $('acctModal').classList.add('on');
+}
+async function submitAcct(e){
+  e.preventDefault();
+  const user = $('amUser').value.trim(), password = $('amPass').value, create = acctMode === 'create';
+  const err = t => { $('amErr').textContent = t; };
+  if(!user) return err('Type a username.');
+  if(!password) return err('Type a password.');
+  if(create && password !== $('amPass2').value) return err("The two passwords don't match.");
+  $('amGo').disabled = true; err('');
+  try{
+    const j = await acctCall(create ? 'create' : 'login', { password }, { user });
+    acct = { user: j.user, token: j.token, rev: 0 }; keepAcct(); paintAcctBtn(); showEdited(); updateNewSiteWarn();
+    const r = await acctCall('appGet', {});
+    if(!r.data){                                           // first computer: send this one's rosters up
+      await sendEverything([]); closeAcct(); flash('Saved to account');
+    }else if(!state.savedAt || JSON.stringify(r.data.classes) === JSON.stringify(state.classes)){
+      adoptCloud(r); sendMissing(r.files); closeAcct(); flash('Signed in');
+    }else{                                                 // both have rosters: ask which to keep
+      pendingCloud = r;
+      $('amWhen').textContent = r.at ? new Date(r.at).toLocaleString([], { weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }) : 'earlier';
+      $('amSignIn').classList.add('hide'); $('amPick').classList.remove('hide');
+    }
+  }catch(ex){ err(ex.message); }
+  $('amGo').disabled = false;
+}
+function signedOutHere(expired){
+  clearTimeout(pushTimer); pushTimer = null; pendingCloud = null; photoQueue.clear();
+  acct = null; keepAcct(); paintAcctBtn(); showEdited(); updateNewSiteWarn();
+  if(expired) syncWarn('<b>You were signed out,</b> so changes now stay on this computer only. Click Sign in to save to your account again.');
+}
+$('acctBtn').onclick = () => acct ? showAcctInfo() : openAcct('login');
+$('amForm').addEventListener('submit', submitAcct);
+$('amCancel').onclick = closeAcct;
+$('amDone').onclick = closeAcct;
+$('amSwitch').onclick = e => { const a = e.target.closest('[data-am]'); if(a){ e.preventDefault(); openAcct(a.dataset.am); } };
+$('amUseCloud').onclick = () => { const r = pendingCloud; pendingCloud = null; adoptCloud(r); sendMissing(r.files); closeAcct(); flash('Signed in'); };
+$('amUseLocal').onclick = async () => {
+  const r = pendingCloud; pendingCloud = null;
+  try{ await sendEverything(r.files); closeAcct(); flash('Saved to account'); }
+  catch(e){ alert(e.message); }
+};
+$('amOut').onclick = () => {
+  if(!confirm('Sign out on this computer? Your rosters stay saved in your account, and this computer keeps its copy too.')) return;
+  acctCall('logout').catch(()=>{});
+  signedOutHere(false); closeAcct(); flash('Signed out');
+};
+setInterval(() => { if(document.visibilityState === 'visible') cloudPull(); }, 60000);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') cloudPull(); });
+window.addEventListener('focus', cloudPull);
+
 /* ---------- backup / restore ---------- */
 $('saveBtn').onclick=downloadHtml;
 $('loadBtn').onclick=()=>$('fileIn').click();
@@ -2412,7 +2659,8 @@ $('fileIn').onchange=e=>{
 
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
-  if($('themeModal').classList.contains('on')) $('themeModal').classList.remove('on');
+  if($('acctModal').classList.contains('on')){ if(!pendingCloud) closeAcct(); }   // the "which rosters" question needs an answer
+  else if($('themeModal').classList.contains('on')) $('themeModal').classList.remove('on');
   else if($('pasteModal').classList.contains('on')) $('pasteModal').classList.remove('on');
   else if(document.body.classList.contains('proj')) setProj(false);
 });
@@ -2433,7 +2681,9 @@ updateNewSiteWarn();
   setView(state.view==='picker' ? 'picker' : 'groups');
   renderPicker();
   updatePhotoWarn();
+  cloudPull();                          // signed in: pick up changes made on another computer
 })();
+paintAcctBtn();
 </script>
 </body>
 </html>
