@@ -468,7 +468,7 @@
       </div>
       <div class="drop" id="dropZone">
         <b>Drop student photos here</b>
-        The file name becomes the student's name: <code>Izabella.jpg</code> &rarr; Izabella
+        The file name becomes the student's name: <code>Grace.jpg</code> &rarr; Grace
       </div>
       <div class="plist" id="pList"></div>
     </section>
@@ -586,8 +586,8 @@
   <div class="sheet">
     <h3>Paste a class list</h3>
     <p>One student per line. To set a keep-apart number, put it after a comma or a tab,
-       for example <code>Maria, 2</code>. Pasting a column straight out of your spreadsheet works too.</p>
-    <textarea id="pasteBox" placeholder="Ashley, 99&#10;Daniel, 99&#10;Ale&#10;Ally&#10;Axel, 3"></textarea>
+       for example <code>Rosa, 2</code>. Pasting a column straight out of your spreadsheet works too.</p>
+    <textarea id="pasteBox" placeholder="Avery, 1&#10;Blake, 1&#10;Dante&#10;Elena&#10;Felix, 2"></textarea>
     <div class="radios">
       <label><input type="radio" name="pmode" value="replace" checked> Replace the current roster</label>
       <label><input type="radio" name="pmode" value="append"> Add to the current roster</label>
@@ -601,7 +601,8 @@
 
 <script>
 /* ============================================================
-   DATA: rosters imported from "Groups 202526.xlsx".
+   DATA: a made-up sample class, shown until you add your own
+   rosters or sign in. ("sample": true tells sign-in not to save it.)
    tier = the "keep apart" number. Students sharing a non-empty
    tier are pushed into different groups.
    ============================================================ */
@@ -609,892 +610,37 @@ const SEED_DATA = /*<DATA>*/{
  "mode": "groups",
  "view": "groups",
  "active": 0,
+ "sample": true,
  "classes": [
   {
-   "name": "P1",
-   "groups": 8,
+   "name": "Sample class",
+   "groups": 6,
    "perGroup": 4,
    "students": [
-    {
-     "name": "Ale",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Ally",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Madison",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Antwayne",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Ashley",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Axel",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Bradley",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Brandon",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Dalila",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Daniel",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Destiny",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Ella",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Genesis",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Vincent",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Iker",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Joselynn",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Joseph",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Julianna",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Kate",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Kenny",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Lesli",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Maddie",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Max",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Nathaly",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Nixon",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Ruben",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Rylee",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Sammy",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Siri",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Izabella",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    }
-   ]
-  },
-  {
-   "name": "P2",
-   "groups": 8,
-   "perGroup": 4,
-   "students": [
-    {
-     "name": "Angel",
-     "tier": "3",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Aiden",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Alec",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Bella",
-     "tier": "3",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Cami",
-     "tier": "2",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Camila",
-     "tier": "3",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Cora",
-     "tier": "2",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Darcy",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Edwin",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Estefani",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Ethan",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Fredy",
-     "tier": "3",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Gen",
-     "tier": "3",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Jacob",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "James",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Jenny",
-     "tier": "3",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Jos",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Julianna",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Kainoa",
-     "tier": "2",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Lucas",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Maria",
-     "tier": "3",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Miles",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Moises",
-     "tier": "3",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Patrick",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "RJ",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Valerie",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Yaretzi",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    }
-   ]
-  },
-  {
-   "name": "P3",
-   "groups": 8,
-   "perGroup": 4,
-   "students": [
-    {
-     "name": "Alessandra",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Ash",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Ashley",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Athena",
-     "tier": "7",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Brad",
-     "tier": "1",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Brandon",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Gigi",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Brooklyn",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Cam",
-     "tier": "1",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Cole",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Conrad",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Cooper",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Dani",
-     "tier": "7",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Elias",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Everardo",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Shane",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Jesus",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "John",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Lee",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Leilani",
-     "tier": "2",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Leo",
-     "tier": "1",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Lincoln",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Maria",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Giselle",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Sophia",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Suri",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Zara",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    }
-   ]
-  },
-  {
-   "name": "P5",
-   "groups": 8,
-   "perGroup": 4,
-   "students": [
-    {
-     "name": "Amina",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Anderson",
-     "tier": "2",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Annalyssa",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Antonio",
-     "tier": "1",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Ashley",
-     "tier": "1",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Camryn",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Carlos",
-     "tier": "1",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Christian",
-     "tier": "4",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Cyrus",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Esme",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Gavin",
-     "tier": "2",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Andrea",
-     "tier": "1",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Jonathan",
-     "tier": "2",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Karla",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Kate",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Lesli",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Logan",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Melanie",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Merlin",
-     "tier": "1",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Ulises",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Miguel",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Oscar",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Sham",
-     "tier": "2",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Solea",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Valentino",
-     "tier": "2",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Valerie",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Alisson",
-     "tier": "1",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Elizabeth",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Liza",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    }
-   ]
-  },
-  {
-   "name": "P6",
-   "groups": 8,
-   "perGroup": 4,
-   "students": [
-    {
-     "name": "Alyssa",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Angie",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Annber",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Anthony",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Beatrice",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Carlos",
-     "tier": "3",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Celene",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Cristopher",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Cynthia",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Damian",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "David Ma",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "David Me",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Declan",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Diego",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Andres",
-     "tier": "3",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Grayson",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Isla",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Jack",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Jesus",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Lochlann",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Marlen",
-     "tier": "3",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Marley",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Matthew",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Milenka",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Pedro",
-     "tier": "99",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Sergio",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "V",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Xavier",
-     "tier": "",
-     "absent": false,
-     "picked": false
-    },
-    {
-     "name": "Jonathan",
-     "tier": "2",
-     "absent": false,
-     "picked": false
-    }
+    { "name": "Avery", "tier": "1", "absent": false, "picked": false },
+    { "name": "Blake", "tier": "", "absent": false, "picked": false },
+    { "name": "Carmen", "tier": "", "absent": false, "picked": false },
+    { "name": "Dante", "tier": "2", "absent": false, "picked": false },
+    { "name": "Elena", "tier": "", "absent": false, "picked": false },
+    { "name": "Felix", "tier": "", "absent": false, "picked": false },
+    { "name": "Grace", "tier": "1", "absent": false, "picked": false },
+    { "name": "Hiro", "tier": "", "absent": false, "picked": false },
+    { "name": "Iris", "tier": "", "absent": false, "picked": false },
+    { "name": "Jalen", "tier": "2", "absent": false, "picked": false },
+    { "name": "Kira", "tier": "", "absent": false, "picked": false },
+    { "name": "Lena", "tier": "", "absent": false, "picked": false },
+    { "name": "Maya", "tier": "1", "absent": false, "picked": false },
+    { "name": "Nico", "tier": "", "absent": false, "picked": false },
+    { "name": "Olivia", "tier": "", "absent": false, "picked": false },
+    { "name": "Parker", "tier": "2", "absent": false, "picked": false },
+    { "name": "Quinn", "tier": "", "absent": false, "picked": false },
+    { "name": "Rosa", "tier": "", "absent": false, "picked": false },
+    { "name": "Sam", "tier": "", "absent": false, "picked": false },
+    { "name": "Talia", "tier": "", "absent": false, "picked": false },
+    { "name": "Uriel", "tier": "", "absent": false, "picked": false },
+    { "name": "Vera", "tier": "", "absent": false, "picked": false },
+    { "name": "Wes", "tier": "", "absent": false, "picked": false },
+    { "name": "Zoe", "tier": "", "absent": false, "picked": false }
    ]
   }
  ]
@@ -2275,8 +1421,8 @@ function renderThemePanel(){
   (t.colors||DEFAULT_THEME.colors).slice(0,3).forEach((c,i)=>{
     const card=document.createElement('div'); card.className='tprevcard'; card.style.background=c;
     card.innerHTML='<div class="tprevhead">'+escapeHtml(groupWord())+' '+(i+1)+'</div>'+
-                   '<div class="tprevname">'+['Ashley','Antwayne','Izabella'][i]+'</div>'+
-                   '<div class="tprevname">'+['Daniel','Rylee','Max'][i]+'</div>';
+                   '<div class="tprevname">'+['Avery','Hiro','Grace'][i]+'</div>'+
+                   '<div class="tprevname">'+['Felix','Maya','Wes'][i]+'</div>';
     prev.appendChild(card);
   });
 }
@@ -2396,7 +1542,7 @@ function parseList(txt){
     const p=l.split(/\t|,|;|\s{2,}|\s\|\s/);
     let name=(p[0]||'').trim();
     let tier=(p[1]||'').trim();
-    // "2 Maria": a leading number is a keep-apart code, not a name
+    // "2 Rosa": a leading number is a keep-apart code, not a name
     if(!tier){ const m=name.match(/^(\d{1,3})[.)]?\s+(.+)$/); if(m){ tier=m[1]; name=m[2].trim(); } }
     if(!name) return null;
     if(/^(name|names?|student|students)$/i.test(name)) return null;   // skip a header row
@@ -2457,7 +1603,9 @@ async function acctCall(action, extra, who){
 }
 /* what goes to the account: rosters and settings (photos go one by one) */
 function cloudCopy(){ const c = Object.assign({}, state, { active }); delete c.photos; return c; }
-const usedPhotoIds = () => [...new Set(state.classes.flatMap(c => (c.students || []).map(s => s.photo)).filter(Boolean))];
+/* the made-up sample class this file starts with, never edited: not worth saving to the account */
+const untouchedSample = () => !!state.sample && !state.savedAt;
+const usedPhotoIds = () =>[...new Set(state.classes.flatMap(c => (c.students || []).map(s => s.photo)).filter(Boolean))];
 
 function paintAcctBtn(){
   const b = $('acctBtn');
@@ -2504,7 +1652,7 @@ async function cloudPull(){
   try{
     const r = await acctCall('appGet', { have: acct.rev || 0 });
     if(r.same) fetchMissingPhotos();
-    else if(!r.data) cloudPush(true);                    // the account has nothing yet: send this computer's
+    else if(!r.data){ if(!untouchedSample()) cloudPush(true); }   // the account has nothing yet: send this computer's
     else if(!pushing && !pushTimer) adoptCloud(r);
   }catch(e){ if(e.signedOut) signedOutHere(true); }
   pulling = false;
@@ -2591,7 +1739,9 @@ async function submitAcct(e){
     const j = await acctCall(create ? 'create' : 'login', { password }, { user });
     acct = { user: j.user, token: j.token, rev: 0 }; keepAcct(); paintAcctBtn(); showEdited(); updateNewSiteWarn();
     const r = await acctCall('appGet', {});
-    if(!r.data){                                           // first computer: send this one's rosters up
+    if(!r.data && untouchedSample()){                      // nothing real on either side yet
+      closeAcct(); flash('Signed in');
+    }else if(!r.data){                                     // first computer: send this one's rosters up
       await sendEverything([]); closeAcct(); flash('Saved to account');
     }else if(!state.savedAt || JSON.stringify(r.data.classes) === JSON.stringify(state.classes)){
       adoptCloud(r); sendMissing(r.files); closeAcct(); flash('Signed in');
