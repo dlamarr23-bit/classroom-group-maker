@@ -666,7 +666,7 @@ let lastGroups = null;
 
 /* Signed in (optional): the same username and password as Surge Showdown. Rosters, photos
    and colours are then also saved to that account, so every computer shows the same thing. */
-const ACCT_API = 'https://surge-showdown.placerita.workers.dev/surge/api/account';
+const ACCT_API = '/surge/api/account';
 const ACCT_APP = 'groupmaker', AKEY = 'classtools.account.v1';
 let acct = (()=>{ try{ return JSON.parse(localStorage.getItem(AKEY)) }catch(e){ return null } })();   // { user, token, rev }
 let acctMode = 'login', pendingCloud = null;
