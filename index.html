@@ -328,6 +328,157 @@
     .printhead{display:block!important;font-size:16px;font-weight:700;margin:0 0 10px}
   }
   .printhead{display:none}
+/* ================= GROUPS: three steps (who's here, how many, groups) ================= */
+  #mainGroups{grid-template-columns:minmax(0,1fr) minmax(250px,.62fr) minmax(0,1.35fr);max-width:1700px}
+  #mainGroups .panel{min-width:0}
+  @media(max-width:1250px){#mainGroups{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} #mainGroups .s3{grid-column:1/-1}}
+  @media(max-width:760px){#mainGroups{grid-template-columns:minmax(0,1fr)}}
+  .ptitle .count{margin-left:6px}
+  .att{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;padding:12px 14px;max-height:calc(100vh - 230px);overflow:auto}
+  .attb{border:0;background:none;border-radius:10px;padding:4px 2px;display:grid;justify-items:center;gap:3px;font-size:12.5px;font-weight:600;color:var(--ink);min-height:44px;min-width:0}
+  .attb span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .attf{width:54px;height:64px;border-radius:10px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+  .attb:hover .attf{box-shadow:0 0 0 3px var(--accent)}
+  .attb.out{opacity:.38}
+  .attb.out .attf{filter:grayscale(1)}
+  .attb.out span{text-decoration:line-through}
+  .atthint{font-size:13px;color:var(--muted);margin:0;padding:2px 14px 12px}
+  .seg.wide button{flex:1}
+  .numlbl{margin:16px 0 0;text-align:center}
+  .bigstep{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 4px}
+  .bigstep button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:26px;font-weight:700;color:var(--muted)}
+  .bigstep button:hover{border-color:#b9c8d6;color:var(--ink)}
+  .bigstep input{width:100px;border:0;background:transparent;text-align:center;font:400 64px/1 'Mouse Memoirs','Trebuchet MS',sans-serif;-moz-appearance:textfield;appearance:textfield}
+  .bigstep input::-webkit-inner-spin-button,.bigstep input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  .bigstep input:focus{outline:2px solid var(--accent);border-radius:8px}
+  #mainGroups .preview{text-align:center;padding:0 0 6px}
+  .optchk{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;margin:9px 0;cursor:pointer;line-height:1.35}
+  .optchk input{width:18px;height:18px;flex:none;accent-color:var(--accent);margin:1px 0 0}
+  .makebig{width:100%;margin-top:12px;font-size:19px;padding:13px}
+  .s3 .phead .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .s3 .phead .btn:disabled{opacity:.45;cursor:default}
+  .s3 .groups{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .gcard{outline:0 solid #ffd400;transition:outline-width .12s}
+  .gcard.over{outline-width:4px}
+  .gcard.hot{outline-width:6px}
+  .ghead{cursor:pointer}
+  .glist li{cursor:grab;border-radius:7px;margin:0 4px;padding:5px 10px}
+  .glist li:hover{background:rgba(255,255,255,.14)}
+  .glist li.sel{background:#ffd400;color:#15211c}
+  .glist li.pk{background:#fff;color:#15211c}
+  .glist li.pk::after{content:'Speaker';font-size:10.5px;font-weight:800;background:#ffd400;color:#15211c;border-radius:4px;padding:1px 5px;margin-left:auto}
+  .glist li.pk .tag,.glist li.sel .tag{color:#15211c;background:rgba(0,0,0,.12)}
+  .gname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gface{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff}
+  /* More menu in the top bar */
+  .moremenu{position:relative}
+  .moremenu summary{list-style:none;cursor:pointer}
+  .moremenu summary::-webkit-details-marker{display:none}
+  .moremenu .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px;display:grid;min-width:170px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  .moremenu .menu button{border:0;background:none;text-align:left;padding:9px 11px;border-radius:7px;font-size:14px;font-weight:600;color:var(--ink)}
+  .moremenu .menu button:hover{background:var(--accent-soft)}
+
+  /* ================= GROUPS ON THE PROJECTOR =================
+     Everything inside the screen is sized from --fs, which xfit() makes as big
+     as it can: names fill the screen and nothing is ever cut off. */
+  #gproj{display:none}
+  body.proj.gview #gproj{display:flex;position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:70;background:#000}
+  body.proj.gview #mainGroups,body.proj.gview .projbar{display:none!important}
+  .gpwrap{flex:1;min-width:0;position:relative}
+  .xscreen{position:absolute;inset:0;container-type:size;overflow:hidden;background:var(--sbg);color:var(--bink);font-family:var(--nf);user-select:none;-webkit-user-select:none}
+  .xgb{position:absolute;inset:1.4cqh 1cqw;display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));grid-template-rows:repeat(var(--rows,2),minmax(0,1fr));gap:1.4cqh .9cqw}
+  .xempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 4cqh var(--sys);opacity:.7}
+  .xpc{display:flex;flex-direction:column;position:relative;overflow:hidden;min-height:0;outline:0 solid #ffd400;transition:outline-width .12s}
+  .xpc.over{outline-width:.7cqh;outline-offset:-.7cqh}
+  .xpc.hot{outline-width:1.1cqh;outline-offset:-1.1cqh}
+  .xpc.hot::after{content:"Goes first!";position:absolute;right:.4em;bottom:.3em;background:#ffd400;color:#15211c;font:400 calc(var(--fs)*.6)/1 'Mouse Memoirs',sans-serif;padding:.2em .4em;border-radius:.3em;transform:rotate(-4deg)}
+  .xph{display:flex;justify-content:center;flex:none;font-family:var(--hf);font-weight:var(--hw);text-transform:var(--htt);font-size:calc(var(--fs)*.88);line-height:1.15;padding:0 .3em;cursor:pointer}
+  .xph span{overflow:hidden;white-space:nowrap}
+  .xul{list-style:none;margin:0;padding:.12em .2em;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:var(--fs)}
+  .xnm{display:flex;align-items:center;justify-content:center;gap:.25em;max-width:100%;border-radius:.2em;padding:0 .16em;cursor:grab;font-weight:var(--nw);line-height:1.08;text-transform:var(--ntt);position:relative}
+  .xt{white-space:nowrap;overflow:hidden;min-width:0}
+  .xnm.sel{background:#ffd400!important;color:#15211c!important}
+  .xnm.pk{background:#fff;color:#15211c}
+  .xnm.pk::after{content:"Speaker";position:absolute;right:-.1em;top:-.28em;font:700 calc(var(--fs)*.26)/1 var(--sys);background:#ffd400;color:#15211c;border-radius:.4em;padding:.15em .4em;text-transform:none}
+  .xnm.pop{animation:xpop .4s ease-out both}
+  @keyframes xpop{from{opacity:0;transform:translateY(-.2em)}to{opacity:1;transform:none}}
+  .xfc{flex:none;width:2.1em;height:2.1em;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font:800 .46em/1 var(--sys);color:#fff;border:.06em solid #fff}
+  .xttile{align-items:center;justify-content:center;border-radius:1.2cqh}
+  .xttile .xtm{font:400 calc(var(--fs)*1.9)/1 'Mouse Memoirs',sans-serif;letter-spacing:.03em;white-space:nowrap}
+  .xttile small{font:600 calc(var(--fs)*.32) var(--sys);opacity:.75}
+  .xtm.run{color:#ffd400}
+  .xtm.done{animation:xblink .6s steps(2) infinite;color:#ff6b5e}
+  @keyframes xblink{50%{opacity:.25}}
+  /* toolbar: one slim bar that hides when the mouse rests */
+  .xtb{position:absolute;left:50%;bottom:1.6cqh;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:rgba(18,18,18,.92);border-radius:16px;padding:5px;max-width:94cqw;transition:opacity .3s;z-index:5;font-family:var(--sys)}
+  .xtb button{border:0;background:none;color:#fff;font:600 clamp(12px,2cqh,17px)/1 var(--sys);padding:0 clamp(8px,1.4cqh,14px);min-height:clamp(34px,5.4cqh,48px);border-radius:11px}
+  .xtb button:hover{background:rgba(255,255,255,.14)}
+  .xtb button[aria-pressed=true]{background:rgba(255,255,255,.26)}
+  .xtb .mk{background:#ffd400;color:#15211c;font:400 clamp(18px,3.2cqh,28px)/1 'Mouse Memoirs',sans-serif;letter-spacing:.04em}
+  .xtb .mk:hover{background:#ffe04d}
+  .xtmenu{flex-basis:100%;background:#2a2a2a;border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+  .xtmenu button{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:0 14px;min-height:40px;font-weight:600;font-size:15px}
+  .xtmenu button.on{background:#ffd400;color:#15211c}
+  #gproj.idle .xtb{opacity:0;pointer-events:none}
+  #gproj.idle{cursor:none}
+  /* look: photo cards */
+  .x-photo .xpc{background:#fff;border-radius:1.4cqh;box-shadow:0 .4cqh 1.2cqh rgba(0,0,0,.14);color:#1d2622}
+  .x-photo .xph{background:var(--c);color:var(--ctext)}
+  .x-photo.faces .xul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,2.6em),1fr));align-content:center;justify-items:center;gap:.12em .1em}
+  .x-photo.faces .xnm{flex-direction:column;gap:.05em;padding:.06em .1em}
+  .x-photo.faces .xfc{width:2.2em;height:2.5em;border-radius:.25em;border:0;font:800 1em/1 var(--sys);background:var(--c)}
+  .x-photo.faces .xt{font-size:.8em}
+  .x-photo .xttile{background:#fff;color:#1d2622}
+  /* look: board (chalkboard, whiteboard, ...) */
+  .x-board{box-shadow:inset 0 0 0 1.8cqh var(--frame),inset 0 0 0 2.2cqh color-mix(in srgb,var(--frame) 70%,#000)}
+  .x-board::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.07),transparent 60%),radial-gradient(ellipse at 80% 85%,rgba(255,255,255,.05),transparent 55%);pointer-events:none}
+  .x-board .xgb{inset:3.6cqh 2.6cqw}
+  .x-board .xph{color:color-mix(in srgb,var(--c) 62%,var(--bink));border-bottom:.08em dashed color-mix(in srgb,var(--c) 50%,var(--bink))}
+  .x-board .xnm.pk{background:color-mix(in srgb,var(--bink) 18%,transparent);color:var(--bink)}
+  .x-board .xfc{background:none;border-color:var(--bink);color:var(--bink)}
+  .x-board img.xfc{border-width:.05em}
+  /* look: colored cards (classic) and the timer side panel */
+  .x-classic .xpc,.x-panel .xpc{background:var(--c);color:var(--ctext);border-radius:1.4cqh}
+  .x-classic .xph,.x-panel .xph{border-bottom:.1em solid color-mix(in srgb,var(--ctext) 40%,transparent)}
+  .x-classic .xttile{background:rgba(0,0,0,.65);color:#fff}
+  .x-panel .xgb{right:29cqw}
+  .x-panel .xpc.hot::after{display:none}
+  .xside{position:absolute;top:1.4cqh;right:1cqw;bottom:1.4cqh;width:27cqw;background:color-mix(in srgb,var(--sbg) 82%,var(--bink));border-radius:2cqh;color:var(--bink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2cqh 1.4cqw;gap:1.6cqh;font-family:var(--sys)}
+  .xring{position:relative;width:min(38cqh,24cqw);aspect-ratio:1}
+  .xring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .xring circle{fill:none;stroke-width:8}
+  .xring .xtm{position:absolute;inset:0;display:grid;place-items:center;font:400 11cqh/1 'Mouse Memoirs',sans-serif}
+  .xside h4{margin:0;font-weight:600;font-size:2.4cqh;opacity:.75}
+  .xside .xres{font:400 5.6cqh/1.05 'Mouse Memoirs',sans-serif;text-align:center;color:#e0ad00;min-height:6cqh}
+  .xside button{width:100%;border:0;border-radius:1.4cqh;background:color-mix(in srgb,var(--bink) 12%,transparent);color:var(--bink);font:600 clamp(12px,2.4cqh,20px) var(--sys);min-height:clamp(34px,6.4cqh,56px)}
+  .xside button:hover{background:color-mix(in srgb,var(--bink) 20%,transparent)}
+  /* style drawer beside the screen */
+  .gstyle{width:370px;flex:none;overflow:auto;background:#fff;color:var(--ink);padding:14px;border-left:1px solid var(--line);font-family:var(--sys)}
+  .gshead{display:flex;align-items:center;gap:8px}
+  .gshead h2{margin:0;font-size:19px;flex:1}
+  .gsub{margin:4px 0 10px;color:var(--muted);font-size:13px}
+  .glooks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+  .glooks button,.gstabs button,.gopt button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 6px;font-weight:600;font-size:13.5px;min-height:40px;color:var(--ink)}
+  .glooks button.on,.gstabs button.on,.gopt button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .gstabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 12px;position:sticky;top:-14px;background:#fff;padding:6px 0;z-index:2}
+  .gstabs button{padding:6px 2px;font-size:12.5px}
+  .gthemes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .gth{border:2px solid var(--line);border-radius:11px;padding:0;overflow:hidden;background:#fff;text-align:left;color:var(--ink)}
+  .gth.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+  .gth .sw{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;height:60px}
+  .gth .sw i{border-radius:4px;display:grid;place-items:center;font:700 11px var(--sys);font-style:normal}
+  .gth span{display:block;padding:5px 9px;font-size:13px;font-weight:600}
+  .gfonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .gfo{border:2px solid var(--line);border-radius:11px;background:#fff;padding:7px 9px;text-align:left;min-height:58px;display:flex;flex-direction:column;justify-content:center;color:var(--ink)}
+  .gfo.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+  .gfo b{font-size:21px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gfo small{color:var(--muted);font-size:11.5px}
+  .gcat{font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+  .gopt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+  .gopt button{padding:6px 11px}
+  .glbl{font-size:13.5px;font-weight:700}
+  @media(max-width:900px){.gstyle{position:absolute;right:0;top:0;bottom:0;z-index:8;box-shadow:-10px 0 30px rgba(0,0,0,.3)}}
+  @media print{.s1,.s2{display:none!important} #mainGroups{display:block} .glist li.pk::after{display:none}}
 </style>
 </head>
 <body>
@@ -347,12 +498,16 @@
     </div>
     <div class="tabs" id="tabs"></div>
     <div class="spacer"></div>
-    <button class="iconbtn" id="themeBtn" title="Colours and fonts">Appearance</button>
-    <button class="iconbtn" id="projBtn">Projector view</button>
-    <button class="iconbtn" id="printBtn">Print</button>
+    <button class="iconbtn primary" id="projBtn">Projector</button>
     <button class="iconbtn acctbtn" id="acctBtn">Sign in</button>
-    <button class="iconbtn" id="saveBtn" title="Download a copy of this page with your rosters in it (insurance)">Backup&nbsp;&darr;</button>
-    <button class="iconbtn" id="loadBtn" title="Load rosters from a backup">Restore&nbsp;&uarr;</button>
+    <details class="moremenu" id="moreMenu"><summary class="iconbtn">More</summary>
+      <div class="menu">
+        <button id="themeBtn" title="Colours, title and the Picker's look">Appearance</button>
+        <button id="printBtn">Print</button>
+        <button id="saveBtn" title="Download a copy of this page with your rosters in it (insurance)">Backup&nbsp;&darr;</button>
+        <button id="loadBtn" title="Load rosters from a backup">Restore&nbsp;&uarr;</button>
+      </div>
+    </details>
     <input type="file" id="fileIn" accept=".html,.json" style="display:none">
     <div class="editednote" id="editedNote"></div>
     <div class="savenote" id="saveNote"></div>
@@ -370,15 +525,24 @@
 </div>
 
 <main id="mainGroups">
-  <!-- LEFT: roster -->
-  <div class="leftcol">
-    <section class="panel">
+  <!-- 1. who's here -->
+  <section class="panel s1 noprint">
+    <div class="phead">
+      <div class="ptitle">1. Who&rsquo;s here? <span class="count" id="hereCount"></span></div>
+      <div class="spacer"></div>
+      <button class="btn sm" id="allPresentBtn">All here</button>
+      <button class="btn sm" id="editListBtn">Edit list</button>
+    </div>
+    <div id="attWrap">
+      <div class="att" id="faceAtt"></div>
+      <p class="atthint">Tap a face to mark that student absent. Tap it again when they arrive.</p>
+    </div>
+    <div id="listEdit" class="hide">
       <div class="phead">
         <input class="clsname" id="clsName" title="Click to rename this class">
         <button class="clsdel" id="clsDel" title="Delete this class">Delete class</button>
       </div>
       <div class="phead">
-        <button class="btn sm" id="allPresentBtn">All present</button>
         <button class="btn sm" id="sortBtn">Sort A&ndash;Z</button>
         <div class="spacer"></div>
         <div class="count" id="rosterCount"></div>
@@ -399,57 +563,64 @@
       <div class="rowbtns">
         <button class="btn" id="addBtn">+ Add student</button>
         <button class="btn" id="pasteBtn">Paste list</button>
-      </div>
-    </section>
-  </div>
-
-  <!-- RIGHT: controls + groups -->
-  <div>
-    <section class="panel ctrlpanel" style="margin-bottom:18px">
-      <div class="pbody">
-        <div class="ctrls">
-          <div class="field">
-            <div class="lbl">Set by</div>
-            <div class="seg" id="modeSeg">
-              <button data-mode="groups" class="on">Number of groups</button>
-              <button data-mode="size">Students per group</button>
-            </div>
-          </div>
-          <div class="field">
-            <div class="lbl" id="numLbl">How many groups</div>
-            <div class="stepper">
-              <button id="minus">&minus;</button>
-              <input type="number" id="numIn" min="1" max="40" value="7">
-              <button id="plus">+</button>
-            </div>
-          </div>
-          <div class="preview" id="preview"></div>
-          <div class="spacer"></div>
-          <button class="btn primary big" id="makeBtn">Make Groups</button>
-        </div>
-        <div class="note hide" id="note"></div>
-        <div class="legend" id="legend"></div>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="phead noprint">
-        <div class="ptitle">Groups</div>
         <div class="spacer"></div>
-        <button class="iconbtn" id="copyBtn">Copy as text</button>
+        <button class="btn primary" id="doneListBtn">Done</button>
       </div>
-      <div class="pbody">
-        <div class="printhead" id="printHead"></div>
-        <div id="results">
-          <div class="empty">
-            <h3>No groups yet</h3>
-            <p>Set your options above, then press <b>Make Groups</b>.</p>
-          </div>
+    </div>
+  </section>
+
+  <!-- 2. how many -->
+  <section class="panel s2 noprint">
+    <div class="phead"><div class="ptitle">2. How many?</div></div>
+    <div class="pbody">
+      <div class="seg wide" id="modeSeg">
+        <button data-mode="groups" class="on">Number of groups</button>
+        <button data-mode="size">Students per group</button>
+      </div>
+      <div class="lbl numlbl" id="numLbl">How many groups</div>
+      <div class="bigstep">
+        <button id="minus" aria-label="Fewer">&minus;</button>
+        <input type="number" id="numIn" min="1" max="40" value="7" aria-label="Number">
+        <button id="plus" aria-label="More">+</button>
+      </div>
+      <div class="preview" id="preview"></div>
+      <label class="optchk"><input type="checkbox" checked disabled> Spread out students with the same keep-apart number</label>
+      <label class="optchk"><input type="checkbox" id="avoidChk"> Don&rsquo;t repeat last time&rsquo;s partners</label>
+      <div class="note hide" id="note"></div>
+      <div class="legend" id="legend"></div>
+      <button class="btn primary big makebig" id="makeBtn">Make Groups</button>
+    </div>
+  </section>
+
+  <!-- 3. groups -->
+  <section class="panel s3">
+    <div class="phead noprint">
+      <div class="ptitle">3. Groups</div>
+      <div class="spacer"></div>
+      <button class="btn sm" id="facesBtn" aria-pressed="true">Faces</button>
+      <button class="btn sm" id="pickGBtn">Pick a group</button>
+      <button class="btn sm" id="pickEBtn">Pick speakers</button>
+      <button class="btn sm" id="undoBtn">Undo</button>
+      <button class="btn sm" id="copyBtn">Copy as text</button>
+    </div>
+    <div class="pbody">
+      <div class="printhead" id="printHead"></div>
+      <div id="results">
+        <div class="empty">
+          <h3>No groups yet</h3>
+          <p>Mark who is here, pick how many, then press <b>Make Groups</b>.</p>
         </div>
       </div>
-    </section>
-  </div>
+      <p class="atthint noprint">Drag a name to another group, or click two names to swap them. Click a name, then a group&rsquo;s heading, to move it there.</p>
+    </div>
+  </section>
 </main>
+
+<!-- ===================== GROUPS ON THE PROJECTOR ===================== -->
+<div id="gproj">
+  <div class="gpwrap"><div class="xscreen" id="gscreen"></div></div>
+  <aside class="gstyle hide" id="gstyle"></aside>
+</div>
 
 <!-- ===================== PICKER ===================== -->
 <main id="mainPicker" class="hide">
@@ -503,7 +674,9 @@
 <div class="modal" id="themeModal">
   <div class="sheet wide">
     <h3>Appearance</h3>
-    <p>Changes apply as you make them and save automatically, the same as your rosters.</p>
+    <p>Changes apply as you make them and save automatically, the same as your rosters.
+       Fonts and color sets for the groups on the projector are in the projector&rsquo;s <b>Style</b> button.
+       The group colours here are the &ldquo;Your colors&rdquo; set there.</p>
 
     <div class="tprev" id="tPrev"></div>
 
@@ -516,26 +689,9 @@
     </div>
 
     <div class="tgrid">
-      <label class="tf"><span>Group heading font</span>
-        <select id="tHeadFont">
-          <option value="'Mouse Memoirs','Trebuchet MS',sans-serif">Mouse Memoirs</option>
-          <option value="'Luckiest Guy',cursive">Luckiest Guy</option>
-          <option value="'Anton',sans-serif">Anton</option>
-          <option value="'Bungee',sans-serif">Bungee</option>
-          <option value="var(--sys)">Plain (system)</option>
-        </select></label>
-      <label class="tf"><span>Student name font</span>
-        <select id="tNameFont">
-          <option value="var(--sys)">Plain (system)</option>
-          <option value="'Anton',sans-serif">Anton</option>
-          <option value="'Luckiest Guy',cursive">Luckiest Guy</option>
-          <option value="'Bungee',sans-serif">Bungee</option>
-          <option value="'Mouse Memoirs','Trebuchet MS',sans-serif">Mouse Memoirs</option>
-        </select></label>
       <label class="tf"><span>Word for a group</span><input type="text" id="tWord" maxlength="14" placeholder="Group"></label>
       <label class="tf"><span>App title</span><input type="text" id="tTitle" maxlength="22" placeholder="ClassTools"></label>
-      <label class="tf row"><input type="checkbox" id="tCaps"><span>Group headings in CAPITALS</span></label>
-    </div>
+          </div>
 
     <div class="tsec">Group colours <button class="btn sm" id="tShuffle">Shuffle order</button></div>
     <div class="swatches" id="tSwatches"></div>
@@ -1121,9 +1277,13 @@ function shuffle(a){
   return a;
 }
 
-function makeGroups(students, n){
+/* prev: a Set of "idA|idB" pairs who sat together last time. Among the groups
+   that are equally good on keep-apart numbers and size, the one with the
+   fewest of last time's partners wins. */
+function makeGroups(students, n, prev){
   const groups = Array.from({length:n},()=>[]);
   const seen   = Array.from({length:n},()=>({}));
+  const repeats = (i,s) => prev ? groups[i].reduce((k,o)=>k+(prev.has(s.id+'|'+o.id)?1:0),0) : 0;
 
   const buckets = new Map(), loose = [];
   for(const s of students){
@@ -1134,11 +1294,11 @@ function makeGroups(students, n){
   const ordered = [...buckets.entries()].sort((a,b)=>b[1].length-a[1].length);
 
   function place(s, tier){
-    let best=-1, bestDup=Infinity, bestSize=Infinity;
+    let best=-1, bestScore=Infinity;
     for(const i of shuffle(groups.map((_,i)=>i))){
       const dup  = tier ? (seen[i][tier]||0) : 0;
-      const size = groups[i].length;
-      if(dup < bestDup || (dup===bestDup && size < bestSize)){ bestDup=dup; bestSize=size; best=i; }
+      const score = dup*1e6 + groups[i].length*1e3 + repeats(i,s);
+      if(score < bestScore){ bestScore=score; best=i; }
     }
     groups[best].push(s);
     if(tier) seen[best][tier] = (seen[best][tier]||0)+1;
@@ -1155,7 +1315,7 @@ function renderTabs(){
     const b=document.createElement('button');
     b.className='tab'+(i===active?' on':'');
     b.textContent=c.name || '(untitled)';
-    b.onclick=()=>{ if(i!==active){ active=i; lastGroups=null; save(); renderAll(); } };
+    b.onclick=()=>{ if(i!==active){ active=i; clearPicks(); selId=null; save(); renderAll(); } };
     t.appendChild(b);
   });
   const add=document.createElement('button');
@@ -1169,6 +1329,8 @@ function renderTabs(){
 }
 
 function renderRoster(){
+  ensureIds();
+  renderAtt();
   const c=cls(), body=$('rosterBody');
   body.innerHTML='';
   c.students.forEach((s,i)=>{
@@ -1179,7 +1341,7 @@ function renderRoster(){
     const ck=document.createElement('input');
     ck.type='checkbox'; ck.className='chk'; ck.checked=!!s.absent;
     ck.title='Absent today: leave out of groups';
-    ck.onchange=()=>{ s.absent=ck.checked; save(); renderRoster(); renderMeta(); };
+    ck.onchange=()=>setAbsent(s, ck.checked);
     td1.appendChild(ck);
 
     const td2=document.createElement('td');
@@ -1251,64 +1413,32 @@ function renderMeta(){
 const GC=['--g1','--g2','--g3','--g4','--g5','--g6','--g7','--g8','--g9','--g10','--g11','--g12'];
 
 function renderGroups(animate){
-  const box=$('results');
-  if(!lastGroups){
-    box.innerHTML='<div class="empty"><h3>No groups yet</h3><p>Press <b>Make Groups</b>.</p></div>';
+  ensureIds();
+  const box=$('results'), gs=groupsNow();
+  $('facesBtn').setAttribute('aria-pressed', String(facesOn()));
+  $('undoBtn').disabled = !undoStack.some(u=>u.cls===cls());
+  if(!gs){
+    box.innerHTML='<div class="empty"><h3>No groups yet</h3><p>Mark who is here, pick how many, then press <b>Make Groups</b>.</p></div>';
+    if(projOpen()) renderProj(animate);
     return;
   }
-  const wrap=document.createElement('div'); wrap.className='groups';
-  const total=lastGroups.reduce((a,g)=>a+g.length,0);
+  const total=gs.reduce((a,g)=>a+g.length,0);
   const step=Math.min(60, 900/Math.max(1,total));         // stagger, capped ~0.9s overall
   const order=shuffle([...Array(total).keys()]);          // names pop in a random sequence
   let k=0;
-
-  lastGroups.forEach((g,i)=>{
-    const card=document.createElement('div'); card.className='gcard';
-    const color='var('+GC[i%GC.length]+')';
-    card.style.background=color; card.style.borderColor=color;
-    const h=document.createElement('div'); h.className='ghead';
-    h.innerHTML='<span>'+escapeHtml(groupWord())+' '+(i+1)+'</span><span class="n">'+g.length+'</span>';
-    const ul=document.createElement('ul'); ul.className='glist';
-    g.forEach(s=>{
-      const li=document.createElement('li');
+  box.innerHTML='<div class="groups">'+gs.map((g,i)=>
+    '<div class="gcard'+(picks.hot===i?' hot':'')+'" data-g="'+i+'" style="background:var('+GC[i%GC.length]+');border-color:var('+GC[i%GC.length]+')">'+
+    '<div class="ghead"><span>'+escapeHtml(groupWord())+' '+(i+1)+'</span><span class="n">'+g.length+'</span></div>'+
+    '<ul class="glist">'+g.map(s=>{
       const t=String(s.tier||'').trim();
-      li.innerHTML='<span>'+escapeHtml(s.name)+'</span>'+(t?'<span class="tag">'+escapeHtml(t)+'</span>':'');
-      li.style.animationDelay = animate ? (order[k++]*step)+'ms' : '0ms';
-      if(!animate) li.style.animation='none';
-      ul.appendChild(li);
-    });
-    card.append(h,ul); wrap.appendChild(card);
-  });
-  box.innerHTML=''; box.appendChild(wrap);
+      const anim = animate ? 'animation-delay:'+(order[k++]*step)+'ms' : 'animation:none';
+      return '<li draggable="true" data-sid="'+escapeHtml(s.id)+'" class="'+(selId===s.id?'sel ':'')+(picks.pk.has(s.id)?'pk':'')+'" style="'+anim+'">'+
+        (facesOn()?faceHTML(s,'gface'):'')+'<span class="gname">'+escapeHtml(s.name)+'</span>'+(t?'<span class="tag">'+escapeHtml(t)+'</span>':'')+'</li>';
+    }).join('')+'</ul></div>').join('')+'</div>';
   $('printHead').textContent=(cls().name||'Class')+': '+groupWord().toLowerCase()+'s';
-  fitProjector();
+  if(projOpen()) renderProj(animate);
 }
 
-/* ---- projector auto-fit ----
-   Tries every column count and binary-searches the largest font size that
-   still fits, measuring the real layout rather than estimating character
-   widths. Result: names as big as the screen allows, never clipped.      */
-const PROJ_COLS = 4;          // groups across the projector screen (8 groups -> 4 x 2)
-/* Does everything fit at the current font size?
-   Every measurement here uses offsetTop/offsetHeight rather than
-   scrollHeight or getBoundingClientRect: those two fold in CSS transforms,
-   and the pop-in animation briefly scales each name down, which made the
-   content look like it fitted when it didn't.                            */
-function projFits(wrap){
-  for(const li of wrap.querySelectorAll('.glist li'))
-    if(li.scrollWidth > li.clientWidth + 1) return false;      // name too wide
-
-  // Cards size themselves to their names, so the only question left is
-  // whether the stack of rows fits. Space-evenly can push content off the
-  // top as well as the bottom, so check both edges. 3px slack absorbs
-  // sub-pixel rounding.
-  for(const c of wrap.querySelectorAll('.gcard')){
-    const top = c.offsetTop - wrap.offsetTop;
-    if(top < -1) return false;
-    if(top + c.offsetHeight > wrap.offsetHeight - 3) return false;
-  }
-  return true;
-}
 /* The visible area. Inside an embedded preview the frame can report a
    viewport far bigger than what the person can actually see, so clamp to the
    physical screen too; otherwise cards run off the bottom or the right.  */
@@ -1322,32 +1452,7 @@ function projBox(){
            h: Math.max(220, Math.min(vh, sh) - 62) };
 }
 
-function fitProjector(){
-  const wrap=document.querySelector('#results .groups');
-  if(!wrap) return;
-  if(!document.body.classList.contains('proj') || !lastGroups){
-    wrap.style.gridTemplateColumns=''; wrap.style.fontSize=''; return;
-  }
-  const box=projBox();
-  document.documentElement.style.setProperty('--projW', box.w+'px');
-  document.documentElement.style.setProperty('--projH', box.h+'px');
-
-  // Always exactly 4 groups across (fewer only if there aren't 4 groups).
-  const cols=Math.min(PROJ_COLS, lastGroups.length);
-  wrap.style.gridTemplateColumns='repeat('+cols+',1fr)';
-
-  // Largest font that still fits the grid; shrink as far as needed.
-  let lo=10, hi=150;
-  for(let i=0;i<10;i++){
-    const mid=(lo+hi)/2;
-    wrap.style.fontSize=mid+'px';
-    if(projFits(wrap)) lo=mid; else hi=mid;
-  }
-  let fs=Math.max(10, Math.floor(lo*10)/10);        // floor, never round up past the fit
-  wrap.style.fontSize=fs+'px';
-  let guard=0;                                       // safety net for font-metric rounding
-  while(guard++<40 && fs>10 && !projFits(wrap)){ fs=Math.max(10,fs-0.5); wrap.style.fontSize=fs+'px'; }
-}
+function fitProjector(){ if(projOpen()) xfitSoon(); }
 let fitTimer=null;
 addEventListener('resize',()=>{ clearTimeout(fitTimer);
   fitTimer=setTimeout(()=>{ fitProjector(); layoutFaces(); },120); });
@@ -1398,8 +1503,7 @@ function renderThemePanel(){
   const t=theme();
   $('tProjBg').value=t.projBg; $('tDivider').value=t.divider;
   $('tCardText').value=t.cardText; $('tWin').value=t.win; $('tStageBg').value=t.stageBg;
-  $('tHeadFont').value=t.headFont; $('tNameFont').value=t.nameFont;
-  $('tCaps').checked=!!t.caps; $('tWord').value=t.word||''; $('tTitle').value=t.title||'';
+  $('tWord').value=t.word||''; $('tTitle').value=t.title||'';
 
   const sw=$('tSwatches'); sw.innerHTML='';
   (t.colors||DEFAULT_THEME.colors).forEach((c,i)=>{
@@ -1437,9 +1541,8 @@ function bindTheme(id,key,prop){
   $(id).oninput=()=>{ theme()[key]= prop==='check' ? $(id).checked : $(id).value; themeChanged(); };
 }
 ['tProjBg:projBg','tDivider:divider','tCardText:cardText','tWin:win','tStageBg:stageBg',
- 'tHeadFont:headFont','tNameFont:nameFont','tWord:word','tTitle:title']
+ 'tWord:word','tTitle:title']
   .forEach(pair=>{ const [id,key]=pair.split(':'); bindTheme(id,key); });
-$('tCaps').onchange=()=>{ theme().caps=$('tCaps').checked; themeChanged(); };
 $('tShuffle').onclick=()=>{ theme().colors=shuffle(theme().colors||DEFAULT_THEME.colors); themeChanged(); };
 $('tReset').onclick=()=>{ if(!confirm('Put every colour and font back to the original?')) return;
   state.theme=structuredClone(DEFAULT_THEME); themeChanged(); };
@@ -1455,8 +1558,9 @@ function setView(v){
   $('mainPicker').classList.toggle('hide', v!=='picker');
   [...$('modeSwitch').children].forEach(b=>b.classList.toggle('on', b.dataset.view===v));
   $('projMake').textContent = v==='picker' ? "Who's Next?" : 'Make Groups';
+  document.body.classList.toggle('gview', v==='groups');
   state.view=v; store.set(state);
-  if(v==='picker'){ renderPicker(); } else { fitProjector(); }
+  if(v==='picker'){ renderPicker(); layoutFaces(); } else if(projOpen()){ renderProj(false); }
 }
 
 function renderAll(){
@@ -1465,16 +1569,28 @@ function renderAll(){
   $('numIn').value = state.mode==='size' ? (c.perGroup||4) : (c.groups||6);
   [...$('modeSeg').children].forEach(b=>b.classList.toggle('on', b.dataset.mode===state.mode));
   $('numLbl').textContent = state.mode==='size' ? 'Students per group' : 'How many groups';
+  $('avoidChk').checked = state.avoid!==false;
   renderTabs(); renderRoster(); renderMeta(); renderGroups(false);
   if(view==='picker') renderPicker();
 }
 
 /* ---------- make groups ---------- */
+/* The groups are saved with the class (as student ids), so they are still there
+   after a refresh, on the projector, and on another computer. */
 function doMake(){
-  const present=cls().students.filter(s=>!s.absent && s.name.trim());
+  ensureIds();
+  const c=cls();
+  const present=c.students.filter(s=>!s.absent && s.name.trim());
   if(!present.length){ alert('Nobody is marked present in this class.'); return; }
-  lastGroups=makeGroups(present, currentN());
-  renderGroups(true);
+  let prev=null;
+  if(c.made && state.avoid!==false){
+    prev=new Set();
+    c.made.forEach(g=>g.forEach(a=>g.forEach(b=>{ if(a!==b) prev.add(a+'|'+b); })));
+  }
+  if(c.made){ undoStack.push({cls:c, made:c.made}); if(undoStack.length>20) undoStack.shift(); }
+  c.made=makeGroups(present, currentN(), prev).map(g=>g.map(s=>s.id));
+  clearPicks(); selId=null;
+  save(); renderGroups(true);
 }
 $('makeBtn').onclick=doMake;
 $('projMake').onclick=()=>{ view==='picker' ? whosNext() : doMake(); };
@@ -1556,15 +1672,17 @@ $('pasteOk').onclick=()=>{
   const rows=parseList($('pasteBox').value);
   if(!rows.length){ alert('No names found. Put one student on each line.'); return; }
   const mode=document.querySelector('input[name="pmode"]:checked').value;
-  if(mode==='replace') cls().students=rows; else cls().students.push(...rows);
-  lastGroups=null; $('pasteModal').classList.remove('on'); save(); renderAll();
+  if(mode==='replace'){ cls().students=rows; cls().made=null; } else cls().students.push(...rows);
+  clearPicks(); $('pasteModal').classList.remove('on'); save(); renderAll();
 };
 
 /* ---------- projector / print / copy ---------- */
 function setProj(on){
   document.body.classList.toggle('proj',on);
   document.documentElement.style.overflow = on ? 'hidden' : '';
-  $('projBtn').textContent = on ? 'Exit projector' : 'Projector view';
+  $('projBtn').textContent = on ? 'Exit projector' : 'Projector';
+  if(!on && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  if(on && view==='groups') renderProj(true);
   const refit=()=>{ fitProjector(); layoutFaces(); };
   refit();
   requestAnimationFrame(refit);          // re-measure once layout settles
@@ -1576,8 +1694,9 @@ $('projExit').onclick=()=>setProj(false);
 $('printBtn').onclick=()=>window.print();
 
 $('copyBtn').onclick=()=>{
-  if(!lastGroups){ alert('Make groups first.'); return; }
-  const txt=(cls().name||'Class')+'\n\n'+lastGroups.map((g,i)=>groupWord()+' '+(i+1)+'\n'+g.map(s=>'  '+s.name).join('\n')).join('\n\n');
+  const gs=groupsNow();
+  if(!gs){ alert('Make groups first.'); return; }
+  const txt=(cls().name||'Class')+'\n\n'+gs.map((g,i)=>groupWord()+' '+(i+1)+'\n'+g.map(s=>'  '+s.name).join('\n')).join('\n\n');
   navigator.clipboard.writeText(txt).then(
     ()=>{ $('copyBtn').textContent='Copied!'; setTimeout(()=>$('copyBtn').textContent='Copy as text',1400); },
     ()=>{ prompt('Copy this:', txt); }
@@ -1795,6 +1914,7 @@ $('fileIn').onchange=e=>{
     }
     state=d; active=Math.min(Math.max(0,state.active|0),state.classes.length-1);
     lastGroups=null;
+    clearPicks(); selId=null; undoStack.length=0;
     importSeedPhotos(d).then(async()=>{
       await photoHeal();                 // write the restored photos into both stores
       storageOK=store.set(state);
@@ -1807,8 +1927,431 @@ $('fileIn').onchange=e=>{
   r.readAsText(f); e.target.value='';
 };
 
+/* ================= GROUPS: who's here, editing groups, picks =================
+   Each student has a short id (made once, then saved), and each class keeps its
+   last groups in "made" as lists of those ids. ("groups" was already taken: it
+   is the class's "how many groups" number.) */
+let selId=null, editList=false;
+const undoStack=[];
+const picks={hot:null, pk:new Set(), res:''};
+function clearPicks(){ picks.hot=null; picks.pk=new Set(); picks.res=''; }
+function ensureIds(){
+  for(const c of state.classes||[]){
+    const used=new Set((c.students||[]).map(s=>s.id).filter(Boolean)); let n=0;
+    for(const s of c.students||[]) if(!s.id){ while(used.has('i'+n)) n++; s.id='i'+n; used.add(s.id); }
+  }
+}
+function groupsNow(){
+  const c=cls(); if(!Array.isArray(c.made) || !c.made.length) return null;
+  const map=new Map(c.students.map(s=>[s.id,s]));
+  return c.made.map(g=>g.map(id=>map.get(id)).filter(s=>s && !s.absent && s.name.trim()));
+}
+const facesOn=()=>state.faces!==false;
+
+/* Photos as short blob: addresses, so a redraw doesn't paste every picture
+   into the page again. */
+const purlCache=new Map();
+function purl(id){
+  const d=photos.get(id); if(!d) return null;
+  const c=purlCache.get(id); if(c && c.d===d) return c.u;
+  let u;
+  try{
+    const k=d.indexOf(','), bin=atob(d.slice(k+1)), a=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i);
+    u=URL.createObjectURL(new Blob([a],{type:(d.slice(5,k).split(';')[0])||'image/jpeg'}));
+  }catch(e){ u=d; }
+  if(c && c.u!==c.d) URL.revokeObjectURL(c.u);
+  purlCache.set(id,{d,u}); return u;
+}
+function faceHTML(s,klass){
+  const u=s.photo && purl(s.photo);
+  if(u) return '<img class="'+klass+'" src="'+u+'" alt="" draggable="false">';
+  const i=Math.max(0,cls().students.indexOf(s));
+  return '<span class="'+klass+' ini" style="background:var('+GC[i%GC.length]+')">'+escapeHtml((s.name.trim()[0]||'?').toUpperCase())+'</span>';
+}
+
+/* ---- step 1: tap faces for attendance ---- */
+function renderAtt(){
+  const c=cls(), list=c.students.filter(s=>s.name.trim());
+  $('hereCount').textContent=list.filter(s=>!s.absent).length+' of '+list.length;
+  $('attWrap').classList.toggle('hide', editList);
+  $('listEdit').classList.toggle('hide', !editList);
+  $('editListBtn').classList.toggle('hide', editList);
+  if(editList) return;
+  $('faceAtt').innerHTML = list.length
+    ? list.map(s=>'<button class="attb'+(s.absent?' out':'')+'" data-att="'+escapeHtml(s.id)+'" aria-pressed="'+!!s.absent+'" title="'+
+        (s.absent?'Absent. Tap when they arrive.':'Here. Tap if absent.')+'">'+faceHTML(s,'attf')+'<span>'+escapeHtml(s.name)+'</span></button>').join('')
+    : '<p class="atthint">No students yet. Press <b>Edit list</b> to add them.</p>';
+}
+$('faceAtt').onclick=e=>{
+  const b=e.target.closest('[data-att]'); if(!b) return;
+  const s=cls().students.find(x=>x.id===b.dataset.att); if(s) setAbsent(s,!s.absent);
+};
+$('editListBtn').onclick=()=>{ editList=true; renderAtt(); };
+$('doneListBtn').onclick=()=>{ editList=false; renderAll(); };
+/* Absent: out of today's groups. Back: into the smallest group. */
+function placeBack(c,s){
+  if(!Array.isArray(c.made) || !c.made.length || !s.name.trim() || c.made.some(g=>g.includes(s.id))) return;
+  let m=0; c.made.forEach((g,i)=>{ if(g.length<c.made[m].length) m=i; }); c.made[m].push(s.id);
+}
+function setAbsent(s,v){
+  const c=cls(); s.absent=v;
+  if(Array.isArray(c.made)){ if(v) c.made.forEach(g=>{ const k=g.indexOf(s.id); if(k>=0) g.splice(k,1); }); else placeBack(c,s); }
+  picks.pk.delete(s.id); if(selId===s.id) selId=null;
+  save(); renderRoster(); renderMeta(); renderGroups(false);
+}
+$('allPresentBtn').onclick=()=>{
+  const c=cls();
+  c.students.forEach(s=>{ if(s.absent){ s.absent=false; placeBack(c,s); } });
+  save(); renderRoster(); renderMeta(); renderGroups(false);
+};
+$('avoidChk').onchange=()=>{ state.avoid=$('avoidChk').checked; save(); };
+$('facesBtn').onclick=()=>{ state.faces=!facesOn(); save(); renderGroups(false); };
+$('moreMenu').addEventListener('click',e=>{ if(e.target.closest('.menu button')) $('moreMenu').open=false; });
+document.addEventListener('click',e=>{ if(!e.target.closest('#moreMenu')) $('moreMenu').open=false; });
+
+/* ---- step 3: move and swap students ---- */
+function undoGroups(){
+  const c=cls();
+  for(let i=undoStack.length-1;i>=0;i--) if(undoStack[i].cls===c){
+    c.made=undoStack.splice(i,1)[0].made; clearPicks(); selId=null; save(); renderGroups(true); return;
+  }
+}
+$('undoBtn').onclick=undoGroups;
+function whereId(id){ return (cls().made||[]).findIndex(g=>g.includes(id)); }
+/* a copy for Undo before each swap or move */
+function snap(){ const c=cls(); undoStack.push({cls:c, made:c.made.map(g=>g.slice())}); if(undoStack.length>20) undoStack.shift(); }
+function swapIds(a,b){
+  const m=cls().made, ga=whereId(a), gb=whereId(b); if(ga<0||gb<0) return;
+  snap(); m[ga][m[ga].indexOf(a)]=b; m[gb][m[gb].indexOf(b)]=a;
+}
+function moveId(id,gi){
+  const m=cls().made, f=whereId(id); if(f<0||f===gi||!m[gi]) return;
+  snap(); m[f].splice(m[f].indexOf(id),1); m[gi].push(id);
+}
+function editDone(){ selId=null; save(); renderGroups(false); }
+/* Click a name, then another name: they swap. Click a name, then a group: it moves there. */
+function onGroupsClick(e){
+  if(e.target.closest('[data-x]')) return;
+  const li=e.target.closest('[data-sid]');
+  if(li){
+    const id=li.dataset.sid;
+    if(selId===null) selId=id; else if(selId===id) selId=null; else { swapIds(selId,id); editDone(); return; }
+    renderGroups(false); return;
+  }
+  const g=e.target.closest('[data-g]');
+  if(g && selId!==null){ moveId(selId,+g.dataset.g); editDone(); }
+}
+let dragSid=null;
+function bindGroupZone(el){
+  el.addEventListener('click',onGroupsClick);
+  el.addEventListener('dragstart',e=>{
+    const li=e.target.closest('[data-sid]'); if(!li) return;
+    dragSid=li.dataset.sid; e.dataTransfer.effectAllowed='move';
+    try{ e.dataTransfer.setData('text/plain', li.textContent); }catch(_){}
+  });
+  el.addEventListener('dragover',e=>{
+    const g=e.target.closest('[data-g]'); if(dragSid===null || !g) return;
+    e.preventDefault(); el.querySelectorAll('.over').forEach(x=>{ if(x!==g) x.classList.remove('over'); }); g.classList.add('over');
+  });
+  el.addEventListener('drop',e=>{
+    const g=e.target.closest('[data-g]'); if(dragSid===null || !g) return;
+    e.preventDefault();
+    const li=e.target.closest('[data-sid]');
+    if(li && li.dataset.sid!==dragSid) swapIds(dragSid, li.dataset.sid); else moveId(dragSid, +g.dataset.g);
+    dragSid=null; editDone();
+  });
+  el.addEventListener('dragend',()=>{ dragSid=null; el.querySelectorAll('.over').forEach(x=>x.classList.remove('over')); });
+}
+bindGroupZone($('results'));
+bindGroupZone($('gscreen'));
+
+/* ---- picks: a random group, or one speaker in every group ---- */
+let picking=false;
+function applyPicks(){
+  document.querySelectorAll('#results [data-g],#gscreen [data-g]').forEach(el=>el.classList.toggle('hot', +el.dataset.g===picks.hot));
+  document.querySelectorAll('#results [data-sid],#gscreen [data-sid]').forEach(el=>el.classList.toggle('pk', picks.pk.has(el.dataset.sid)));
+  const r=$('xres'); if(r) r.textContent=picks.res;
+}
+function flashPick(each){
+  const gs=groupsNow(); if(!gs || picking) return;
+  const full=gs.map((g,i)=>i).filter(i=>gs[i].length); if(!full.length) return;
+  picking=true; clearPicks(); let d=90, steps=9;
+  const tick=()=>{
+    if(each){ picks.pk=new Set(gs.filter(g=>g.length).map(g=>g[Math.random()*g.length|0].id)); picks.hot=null; }
+    else picks.hot=full[Math.random()*full.length|0];
+    if(steps===1) picks.res = each ? 'A speaker in every '+groupWord().toLowerCase() : groupWord()+' '+(picks.hot+1);
+    applyPicks();
+    if(--steps>0){ d*=1.28; setTimeout(tick,d); } else picking=false;
+  };
+  tick();
+}
+$('pickGBtn').onclick=()=>flashPick(false);
+$('pickEBtn').onclick=()=>flashPick(true);
+
+/* ================= GROUPS ON THE PROJECTOR =================
+   Four looks, each with its own colors and fonts (saved with the rosters). */
+const LOOKS=[['photo','Photo cards'],['board','Chalkboard'],['panel','Timer side panel'],['classic','Classic cards']];
+const PLAIN='Plain (built in)';
+const STYLE_DEFAULTS={
+  photo:  {th:0, nf:'Lexend',       hf:'Mouse Memoirs', hcap:true,  ncap:false, shift:0},
+  board:  {th:1, nf:'Patrick Hand', hf:'Cabin Sketch',  hcap:false, ncap:false, shift:0},
+  panel:  {th:3, nf:'Lexend',       hf:'Mouse Memoirs', hcap:true,  ncap:false, shift:0},
+  classic:{th:0, nf:PLAIN,          hf:'Mouse Memoirs', hcap:true,  ncap:false, shift:0}
+};
+/* [name, screen background, group colors, text on the colors, board frame] */
+const THEMES=[
+ ['Chalkboard','#24463b',['#8fc9ff','#a8e890','#ffcf8a','#d9aaff','#8ff0e0','#ffa8c2','#e5f28a','#b9c4ff'],'#1d2622','#8a5a2a'],
+ ['Whiteboard','#f8f8f5',['#1f5fbf','#1b8a3a','#d9480f','#7b2fbf','#0b7285','#c2255c','#5c940d','#364fc7'],'#ffffff','#aab2b9'],
+ ['Night','#121417',['#3b82f6','#16a34a','#ea580c','#9333ea','#0d9488','#db2777','#ca8a04','#4f46e5'],'#ffffff','#3a3f47'],
+ ['Ocean','#dff1f4',['#0b4f6c','#0187c4','#20925a','#0a6e4a','#3c6e71','#1d4e89','#008b8b','#2b59c3'],'#ffffff','#5a8fa3'],
+ ['Sunset','#2a1630',['#ff7b54','#ffb26b','#e0457b','#a03c78','#ff5e78','#c9485b','#f2a65a','#9a3fae'],'#1e1020','#6b3a5a'],
+ ['Forest','#eef1e4',['#2d6a4f','#40916c','#7f5539','#606c38','#283618','#9c6644','#52796f','#386641'],'#ffffff','#6b4f2a'],
+ ['Candy','#fff4f9',['#ffb3c6','#bde0fe','#caffbf','#fdffb6','#ffc6ff','#9bf6ff','#ffd6a5','#d0bfff'],'#2b2140','#f3a6c8'],
+ ['Primary','#ffffff',['#e63946','#1d4ed8','#c98800','#16a34a','#ea580c','#7c3aed','#0e7490','#db2777'],'#ffffff','#9aa3ad'],
+ ['Blue and gold','#0e2a52',['#2e6bbf','#c99a2e','#1f4e8c','#e0b44c','#3a78c9','#a67c1a','#5b8fd6','#d4a73a'],'#ffffff','#c99a2e'],
+ ['Earth','#efe6da',['#8b5e34','#a47148','#6b705c','#b5838d','#6d6875','#9c6644','#7f5539','#5e503f'],'#ffffff','#8b5e34'],
+ ['Rainbow','#fafafa',['#e53935','#f57c00','#d4a000','#43a047','#1e88e5','#5e35b1','#d81b60','#00897b'],'#ffffff','#b0b0b0'],
+ ['High contrast','#000000',['#ffffff','#ffe600','#00e5ff','#76ff03','#ff80ab','#ffab40','#b388ff','#84ffff'],'#000000','#444444'],
+ ['Autumn','#3b2418',['#c1440e','#e0a458','#8c2f39','#b56b45','#d97d3a','#a33b2f','#bb9457','#99582a'],'#ffffff','#6f4a2a'],
+ ['Winter','#eaf2fb',['#3a6ea5','#6c91c2','#264653','#5e60ce','#3d8fc4','#2c9fbf','#6b7bd0','#2c3e66'],'#ffffff','#9fb6cf'],
+ ['Spring','#f6fbef',['#e5736f','#6f948a','#e0a33f','#6fa452','#9a6fd6','#2f9a7a','#f08c1a','#577590'],'#ffffff','#a3c48a'],
+ ['Retro','#f4e9d4',['#e76f51','#e48f45','#c9a227','#2a9d8f','#264653','#d62828','#bc6c25','#606c38'],'#ffffff','#bc6c25'],
+ ['Grayscale','#ffffff',['#222222','#4a4a4a','#666666','#333333','#555555','#111111','#3d3d3d','#5a5a5a'],'#ffffff','#999999'],
+ ['Berry','#2b0f24',['#be185d','#9d174d','#7e22ce','#c026d3','#db2777','#6b21a8','#a21caf','#e11d48'],'#ffffff','#5c2148'],
+ ['Citrus','#fffbea',['#f59e0b','#84cc16','#f97316','#eab308','#22c55e','#fb923c','#a3e635','#fbbf24'],'#1d1d1d','#d9a400'],
+ ['Mint','#e9f7f1',['#b8e0d2','#95b8d1','#eac4d5','#809bce','#a3c4bc','#f7d9c4','#c4b5e6','#d6eadf'],'#1e2a35','#8fc1ad'],
+ ['Modern','#f2f2f0',['#264653','#2a9d8f','#e76f51','#457b9d','#8d99ae','#b56576','#6d597a','#355070'],'#ffffff','#8d99ae']
+];
+/* the first set is always the colours from Appearance */
+function allThemes(){
+  const t=Object.assign({}, DEFAULT_THEME, theme());
+  return [['Your colors (Appearance)', t.projBg, t.colors||DEFAULT_THEME.colors, t.cardText, '#8a5a2a'], ...THEMES];
+}
+/* [font, weight, kind]. Mouse Memoirs, Luckiest Guy, Anton and Bungee are built
+   into this page; the rest come from Google Fonts the first time they are used. */
+const FONTS=[
+ [PLAIN,700,'Clean and easy to read'],['Lexend',700,'Clean and easy to read'],['Atkinson Hyperlegible',700,'Clean and easy to read'],['Poppins',700,'Clean and easy to read'],
+ ['Nunito',800,'Clean and easy to read'],['Montserrat',800,'Clean and easy to read'],['Rubik',700,'Clean and easy to read'],['Quicksand',700,'Clean and easy to read'],
+ ['Varela Round',400,'Clean and easy to read'],['Comfortaa',700,'Clean and easy to read'],['Baloo 2',800,'Clean and easy to read'],['Fredoka',600,'Clean and easy to read'],['Roboto Slab',700,'Clean and easy to read'],
+ ['Oswald',600,'Tall and narrow (fits long names)'],['Bebas Neue',400,'Tall and narrow (fits long names)'],['Anton',400,'Tall and narrow (fits long names)'],['Barlow Condensed',700,'Tall and narrow (fits long names)'],
+ ['Fjalla One',400,'Tall and narrow (fits long names)'],['Mouse Memoirs',400,'Tall and narrow (fits long names)'],['Passion One',400,'Tall and narrow (fits long names)'],['Londrina Solid',400,'Tall and narrow (fits long names)'],
+ ['Luckiest Guy',400,'Fun and bold'],['Bangers',400,'Fun and bold'],['Bungee',400,'Fun and bold'],['Chewy',400,'Fun and bold'],['Lilita One',400,'Fun and bold'],
+ ['Titan One',400,'Fun and bold'],['Righteous',400,'Fun and bold'],['Sniglet',800,'Fun and bold'],['Archivo Black',400,'Fun and bold'],
+ ['Patrick Hand',400,'Handwritten'],['Gochi Hand',400,'Handwritten'],['Kalam',700,'Handwritten'],['Caveat Brush',400,'Handwritten'],
+ ['Permanent Marker',400,'Handwritten'],['Schoolbell',400,'Handwritten'],['Short Stack',400,'Handwritten'],['Cabin Sketch',700,'Handwritten']
+];
+const BUILTIN=new Set(['Mouse Memoirs','Luckiest Guy','Anton','Bungee',PLAIN]);
+const fw=f=>(FONTS.find(x=>x[0]===f)||[0,700])[1];
+const ff=f=>f===PLAIN ? 'var(--sys)' : "'"+f+"',var(--sys)";
+const fontsAsked=new Set();
+function loadFonts(list){
+  const need=list.filter(f=>f && !BUILTIN.has(f) && !fontsAsked.has(f) && FONTS.some(x=>x[0]===f));
+  if(!need.length) return;
+  need.forEach(f=>fontsAsked.add(f));
+  const l=document.createElement('link'); l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?'+need.map(f=>'family='+f.replace(/ /g,'+')+(fw(f)!==400?':wght@'+fw(f):'')).join('&')+'&display=swap';
+  document.head.appendChild(l);
+}
+if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',()=>xfitSoon());
+function lum(h){ const n=parseInt(String(h).slice(1),16); return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255; }
+const look=()=>LOOKS.some(l=>l[0]===state.look) ? state.look : 'photo';
+function lookStyle(k){
+  k=k||look(); state.styles=state.styles||{};
+  if(!state.styles[k]) state.styles[k]=Object.assign({}, STYLE_DEFAULTS[k]);
+  return state.styles[k];
+}
+function projOpen(){ return document.body.classList.contains('proj') && view==='groups'; }
+
+/* ---- timer ---- */
+const timer={total:300,left:300,run:false,end:0,done:false,on:false};
+let tmenu=false, styleOpen=false, stab='colors', audio=null;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function beep(){
+  if(!audio) return;
+  [0,.35,.7].forEach(d=>{ const o=audio.createOscillator(), g=audio.createGain(); o.frequency.value=880;
+    g.gain.setValueAtTime(.25,audio.currentTime+d); g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d+.3);
+    o.connect(g).connect(audio.destination); o.start(audio.currentTime+d); o.stop(audio.currentTime+d+.3); });
+}
+function updTimer(){
+  document.querySelectorAll('#gscreen .xtm').forEach(e=>{
+    e.textContent=timer.done ? "Time's up" : fmt(timer.left);
+    e.classList.toggle('run',timer.run); e.classList.toggle('done',timer.done);
+  });
+  const arc=$('xarc'); if(arc) arc.style.strokeDashoffset=276.5*(1-timer.left/timer.total);
+  const go=$('xgo'); if(go) go.textContent=timer.run ? 'Pause timer' : 'Start timer';
+}
+setInterval(()=>{
+  if(!timer.run) return;
+  timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));
+  if(!timer.left){ timer.run=false; timer.done=true; beep(); }
+  updTimer();
+},250);
+function timerGo(){
+  try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); audio.resume(); }catch(e){}
+  const wasOn=timer.on; timer.on=true;
+  if(timer.done){ timer.left=timer.total; timer.done=false; }
+  timer.run=!timer.run; if(timer.run) timer.end=Date.now()+timer.left*1000;
+  if(!wasOn) renderProj(false); else { updTimer(); if(tmenu) renderProj(false); }
+}
+
+/* ---- drawing the projector screen ---- */
+function xtoolbar(){
+  return '<div class="xtb">'+
+    (tmenu ? '<div class="xtmenu">'+[1,2,3,5,10,15].map(m=>'<button data-x="tset" data-s="'+m*60+'" class="'+(timer.on&&timer.total===m*60?'on':'')+'">'+m+' min</button>').join('')+
+      '<button data-x="tadd">+1 min</button><button data-x="tgo">'+(timer.run?'Pause':'Start')+'</button><button data-x="treset">Reset</button>'+
+      (timer.on && look()!=='panel' ? '<button data-x="thide">Hide timer</button>' : '')+'</div>' : '')+
+    '<button class="mk" data-x="make">Make groups</button>'+
+    '<button data-x="faces" aria-pressed="'+facesOn()+'">Faces</button>'+
+    '<button data-x="tmenu" aria-pressed="'+tmenu+'">Timer</button>'+
+    '<button data-x="pickg">Pick a group</button>'+
+    '<button data-x="picke">Pick speakers</button>'+
+    '<button data-x="undo">Undo</button>'+
+    '<button data-x="style" aria-pressed="'+styleOpen+'">Style</button>'+
+    '<button data-x="fs">'+(document.fullscreenElement?'Exit full screen':'Full screen')+'</button>'+
+    '<button data-x="exit">Exit</button></div>';
+}
+function renderProj(animate){
+  const k=look(), st=lookStyle(k), all=allThemes(), th=all[st.th]||all[0], scr=$('gscreen'), gp=$('gproj');
+  // inside an embedded preview the window can claim to be bigger than what shows
+  if(document.fullscreenElement){ gp.style.width=''; gp.style.height=''; }
+  else{ const b=projBox(); gp.style.width=(b.w+20)+'px'; gp.style.height=(b.h+62)+'px'; }
+  loadFonts([st.nf, st.hf]);
+  const dark=lum(th[1])<.5, cols=th[2];
+  const vars={'--sbg':th[1],'--ctext':th[3],'--frame':th[4],'--bink':dark?'#f4f1e6':'#1d2622',
+    '--nf':ff(st.nf),'--nw':fw(st.nf),'--hf':ff(st.hf),'--hw':fw(st.hf),'--htt':st.hcap?'uppercase':'none','--ntt':st.ncap?'uppercase':'none'};
+  for(const p in vars) scr.style.setProperty(p, vars[p]);
+  scr.className='xscreen x-'+k+(facesOn()?' faces':'');
+  const gs=groupsNow()||[];
+  const cards=gs.map((g,i)=>'<div class="xpc'+(picks.hot===i?' hot':'')+'" data-g="'+i+'" style="--c:'+cols[(i+(st.shift||0))%cols.length]+'">'+
+    '<div class="xph"><span>'+escapeHtml(groupWord())+' '+(i+1)+'</span></div><ul class="xul">'+
+    g.map(s=>'<li class="xnm'+(selId===s.id?' sel':'')+(picks.pk.has(s.id)?' pk':'')+(animate?' pop':'')+'" draggable="true" data-sid="'+escapeHtml(s.id)+'"'+
+      (animate?' style="animation-delay:'+(Math.random()*600|0)+'ms"':'')+'>'+(facesOn()?faceHTML(s,'xfc'):'')+'<span class="xt">'+escapeHtml(s.name)+'</span></li>').join('')+
+    '</ul></div>').join('');
+  const tile=timer.on && k!=='panel' && gs.length ? '<div class="xpc xttile"><div class="xtm"></div><small>Timer</small></div>' : '';
+  const side=k==='panel' ? '<aside class="xside"><div class="xring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="rgba(128,128,128,.25)"/>'+
+    '<circle id="xarc" cx="50" cy="50" r="44" stroke="#ffd400" stroke-linecap="round" stroke-dasharray="276.5"/></svg><div class="xtm"></div></div>'+
+    '<button data-x="tgo" id="xgo"></button><h4>Who shares first?</h4><div class="xres" id="xres">'+escapeHtml(picks.res)+'</div>'+
+    '<button data-x="pickg">Pick a '+escapeHtml(groupWord().toLowerCase())+'</button><button data-x="picke">Pick a speaker from each '+escapeHtml(groupWord().toLowerCase())+'</button></aside>' : '';
+  scr.innerHTML='<div class="xgb" id="xgb">'+cards+tile+'</div>'+(gs.length?'':'<div class="xempty">Press Make groups</div>')+side+xtoolbar();
+  updTimer();
+  xfit();
+  if(styleOpen) renderStyle();
+}
+/* Make the names as big as they can be: try every number of columns, and for
+   each one find the largest size where no name is cut off and no group spills
+   out of its box. Keep whichever arrangement gives the biggest names. */
+function xfits(gb){
+  for(const u of gb.querySelectorAll('.xul')) if(u.scrollHeight>u.clientHeight+1) return false;
+  for(const t of gb.querySelectorAll('.xt,.xph span')) if(t.scrollWidth>t.clientWidth+1) return false;
+  for(const p of gb.children) if(p.scrollHeight>p.clientHeight+1) return false;
+  return true;
+}
+function xfit(){
+  const gb=$('xgb'); if(!gb || !gb.children.length || !projOpen()) return;
+  const items=gb.children.length, H=gb.clientHeight; let best=null;
+  for(let c=1;c<=items;c++){
+    const rows=Math.ceil(items/c);
+    if(c>1 && Math.ceil(items/(c-1))===rows) continue;     // same rows, narrower boxes: never better
+    gb.style.setProperty('--cols',c); gb.style.setProperty('--rows',rows);
+    let lo=4, hi=Math.max(8,H/rows), ok=4;
+    for(let i=0;i<13;i++){ const mid=(lo+hi)/2; gb.style.setProperty('--fs',mid+'px'); if(xfits(gb)){ ok=mid; lo=mid; } else hi=mid; }
+    if(!best || ok>best.fs) best={fs:ok,c,rows};
+  }
+  gb.style.setProperty('--cols',best.c); gb.style.setProperty('--rows',best.rows);
+  let fs=Math.floor(best.fs); gb.style.setProperty('--fs',fs+'px');
+  while(fs>4 && !xfits(gb)){ fs--; gb.style.setProperty('--fs',fs+'px'); }   // font rounding safety net
+}
+let xfitQ=0;
+function xfitSoon(){ cancelAnimationFrame(xfitQ); xfitQ=requestAnimationFrame(xfit); }
+new ResizeObserver(()=>xfitSoon()).observe($('gscreen'));
+
+/* ---- toolbar and keys ---- */
+const XACT={
+  make:()=>doMake(),
+  faces:()=>{ state.faces=!facesOn(); save(); renderGroups(false); },
+  tmenu:()=>{ tmenu=!tmenu; renderProj(false); },
+  tset:b=>{ timer.total=timer.left=+b.dataset.s; timer.run=false; timer.done=false; timer.on=true; renderProj(false); },
+  tadd:()=>{ timer.total+=60; timer.left+=60; timer.done=false; timer.on=true; if(timer.run) timer.end+=60000; renderProj(false); },
+  tgo:()=>timerGo(),
+  treset:()=>{ timer.left=timer.total; timer.run=false; timer.done=false; renderProj(false); },
+  thide:()=>{ Object.assign(timer,{on:false,run:false,done:false,left:timer.total}); tmenu=false; renderProj(false); },
+  pickg:()=>flashPick(false),
+  picke:()=>flashPick(true),
+  undo:()=>undoGroups(),
+  style:()=>{ styleOpen=!styleOpen; renderStyle(); renderProj(false); },
+  fs:()=>{
+    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
+  },
+  exit:()=>setProj(false)
+};
+$('gscreen').addEventListener('click',e=>{ const b=e.target.closest('[data-x]'); if(b && XACT[b.dataset.x]) XACT[b.dataset.x](b); });
+document.addEventListener('fullscreenchange',()=>{ if(projOpen()) renderProj(false); });
+let idleT=null;
+$('gproj').addEventListener('pointermove',()=>{
+  const gp=$('gproj'); gp.classList.remove('idle'); clearTimeout(idleT);
+  idleT=setTimeout(()=>{ if(!tmenu && !gp.querySelector('.xtb:hover')) gp.classList.add('idle'); },2500);
+});
+function projKey(e){
+  if(!projOpen() || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,select,textarea,[contenteditable]')) return;
+  const k=e.key.toLowerCase();
+  if(k===' '){ e.preventDefault(); doMake(); }
+  else if(k==='t') timerGo();
+  else if(k==='p') flashPick(false);
+  else if(k==='f') XACT.faces();
+}
+
+/* ---- style drawer ---- */
+function renderStyle(){
+  const el=$('gstyle');
+  el.classList.toggle('hide', !styleOpen);
+  if(!styleOpen) return;
+  const k=look(), st=lookStyle(k), word=groupWord();
+  let body='';
+  if(stab==='colors'){
+    body='<div class="gthemes">'+allThemes().map((t,i)=>'<button class="gth'+(st.th===i?' on':'')+'" data-s="th" data-i="'+i+'"><div class="sw" style="background:'+t[1]+'">'+
+      t[2].slice(0,8).map(c=>'<i style="background:'+c+';color:'+t[3]+'">A</i>').join('')+'</div><span>'+escapeHtml(t[0])+'</span></button>').join('')+'</div>';
+  }else if(stab==='nf' || stab==='hf'){
+    loadFonts(FONTS.map(f=>f[0]));
+    const sample=stab==='nf' ? 'Avery Carmen' : word+' 1'; let cat='', out='';
+    FONTS.forEach(f=>{
+      if(f[2]!==cat){ out+=(cat?'</div>':'')+'<div class="gcat">'+escapeHtml(f[2])+'</div><div class="gfonts">'; cat=f[2]; }
+      out+='<button class="gfo'+(st[stab]===f[0]?' on':'')+'" data-s="'+stab+'" data-f="'+escapeHtml(f[0])+'"><b style="font-family:'+ff(f[0]).replace(/"/g,'')+';font-weight:'+f[1]+'">'+escapeHtml(sample)+'</b><small>'+escapeHtml(f[0])+'</small></button>';
+    });
+    body=out+'</div>';
+  }else{
+    body='<div class="glbl">Capitals</div><div class="gopt"><button class="'+(st.hcap?'on':'')+'" data-s="hcap">'+escapeHtml(word.toUpperCase())+' NAMES</button><button class="'+(st.ncap?'on':'')+'" data-s="ncap">STUDENT NAMES</button></div>'+
+      '<div class="glbl">Colors</div><div class="gopt"><button data-s="shift">Move the colors over one '+escapeHtml(word.toLowerCase())+'</button></div>'+
+      '<div class="glbl">Photos</div><div class="gopt"><button class="'+(facesOn()?'on':'')+'" data-s="faces">Faces on</button></div>'+
+      '<div class="glbl">Start over</div><div class="gopt"><button data-s="reset">Put this look back the way it started</button></div>'+
+      '<p class="gsub">The word for a group (now &ldquo;'+escapeHtml(word)+'&rdquo;) is in More, Appearance.</p>';
+  }
+  const top=el.scrollTop;
+  el.innerHTML='<div class="gshead"><h2>Style</h2><button class="btn sm" data-s="close">Close</button></div>'+
+    '<div class="glooks">'+LOOKS.map(l=>'<button class="'+(l[0]===k?'on':'')+'" data-s="look" data-k="'+l[0]+'">'+l[1]+'</button>').join('')+'</div>'+
+    '<p class="gsub">Each look keeps its own colors and fonts. Changes show on the screen right away.</p>'+
+    '<div class="gstabs">'+[['colors','Colors'],['nf','Name font'],['hf','Group font'],['more','More']].map(t=>'<button class="'+(stab===t[0]?'on':'')+'" data-s="tab" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>'+body;
+  el.scrollTop=top;
+}
+$('gstyle').addEventListener('click',e=>{
+  const b=e.target.closest('[data-s]'); if(!b) return;
+  const k=look(), st=lookStyle(k), a=b.dataset.s;
+  if(a==='close'){ styleOpen=false; renderStyle(); renderProj(false); return; }
+  if(a==='tab'){ stab=b.dataset.t; $('gstyle').scrollTop=0; renderStyle(); return; }
+  if(a==='look') state.look=b.dataset.k;
+  else if(a==='th') st.th=+b.dataset.i;
+  else if(a==='nf' || a==='hf'){ st[a]=b.dataset.f; if(document.fonts) document.fonts.load(fw(st[a])+' 40px "'+st[a]+'"').then(xfitSoon,()=>{}); }
+  else if(a==='hcap') st.hcap=!st.hcap;
+  else if(a==='ncap') st.ncap=!st.ncap;
+  else if(a==='shift') st.shift=(st.shift||0)+1;
+  else if(a==='faces') state.faces=!facesOn();
+  else if(a==='reset') state.styles[k]=Object.assign({}, STYLE_DEFAULTS[k]);
+  save(); renderGroups(false);
+});
+
 document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape') return;
+  if(e.key!=='Escape'){ projKey(e); return; }
   if($('acctModal').classList.contains('on')){ if(!pendingCloud) closeAcct(); }   // the "which rosters" question needs an answer
   else if($('themeModal').classList.contains('on')) $('themeModal').classList.remove('on');
   else if($('pasteModal').classList.contains('on')) $('pasteModal').classList.remove('on');
@@ -1828,6 +2371,7 @@ updateNewSiteWarn();
   await photoLoadAll();                 // copy kept in IndexedDB
   await photoHeal();                    // refill whichever copy came up short
   askPersist();                         // ask the browser to stop evicting us
+  renderRoster(); renderGroups(false);  // the photos are here now: show the faces
   setView(state.view==='picker' ? 'picker' : 'groups');
   renderPicker();
   updatePhotoWarn();
