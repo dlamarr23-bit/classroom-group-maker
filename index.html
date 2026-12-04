@@ -417,7 +417,10 @@
   .xtmenu{flex-basis:100%;background:#2a2a2a;border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
   .xtmenu button{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:0 14px;min-height:40px;font-weight:600;font-size:15px}
   .xtmenu button.on{background:#ffd400;color:#15211c}
-  #gproj.idle .xtb{opacity:0;pointer-events:none}
+  #gproj.idle .xtb,#gproj.idle .xshow{opacity:0;pointer-events:none}
+  .xtb .xhide{background:rgba(255,255,255,.14);margin-left:6px}
+  .xshow{position:absolute;right:1cqw;bottom:1.4cqh;z-index:5;border:0;border-radius:999px;background:rgba(18,18,18,.55);color:#fff;font:600 13px/1 var(--sys);padding:8px 13px;opacity:.55;cursor:pointer;transition:opacity .3s}
+  .xshow:hover{opacity:1}
   #gproj.idle{cursor:none}
   /* look: photo cards */
   .x-photo .xpc{background:#fff;border-radius:1.4cqh;box-shadow:0 .4cqh 1.2cqh rgba(0,0,0,.14);color:#1d2622}
@@ -1694,7 +1697,7 @@ function setProj(on){
   document.documentElement.style.overflow = on ? 'hidden' : '';
   $('projBtn').textContent = on ? 'Exit projector' : 'Projector';
   if(!on && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-  if(on && view==='groups') renderProj(true);
+  if(on && view==='groups'){ barHidden=false; tmenu=false; renderProj(true); }
   const refit=()=>{ fitProjector(); layoutFaces(); };
   refit();
   requestAnimationFrame(refit);          // re-measure once layout settles
@@ -2152,7 +2155,7 @@ function projOpen(){ return document.body.classList.contains('proj') && view==='
 
 /* ---- timer ---- */
 const timer={total:300,left:300,run:false,end:0,done:false,on:false};
-let tmenu=false, styleOpen=false, stab='colors', audio=null;
+let tmenu=false, barHidden=false, styleOpen=false, stab='colors', audio=null;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function beep(){
   if(!audio) return;
@@ -2186,6 +2189,7 @@ function timerGo(){
 
 /* ---- drawing a groups screen: the projector, or the preview in Projector style ---- */
 function xtoolbar(){
+  if(barHidden) return '<button class="xshow" data-x="tbshow" title="Show the buttons (or press H)">Buttons</button>';
   return '<div class="xtb">'+
     (tmenu ? '<div class="xtmenu">'+[1,2,3,5,10,15].map(m=>'<button data-x="tset" data-s="'+m*60+'" class="'+(timer.on&&timer.total===m*60?'on':'')+'">'+m+' min</button>').join('')+
       '<button data-x="tadd">+1 min</button><button data-x="tgo">'+(timer.run?'Pause':'Start')+'</button><button data-x="treset">Reset</button>'+
@@ -2195,7 +2199,8 @@ function xtoolbar(){
     (look()!=='panel' ? '<button data-x="tmenu" aria-pressed="'+tmenu+'">Timer</button>' : '')+
     '<button data-x="undo">Undo</button>'+
     '<button data-x="fs">'+(document.fullscreenElement?'Exit full screen':'Full screen')+'</button>'+
-    '<button data-x="exit">Exit</button></div>';
+    '<button data-x="exit">Exit</button>'+
+    '<button data-x="tbhide" class="xhide" title="Hide these buttons (or press H)">Hide &times;</button></div>';
 }
 /* before any groups are made, the preview shows the class split up in order */
 function sampleGroups(){
@@ -2327,6 +2332,8 @@ const XACT={
   tadd:()=>{ timer.total+=60; timer.left+=60; timer.done=false; timer.on=true; if(timer.run) timer.end+=60000; renderProj(false); },
   tgo:b=>{ if(b && b.closest('.xtmenu')){ tmenu=false; timerGo(); renderProj(false); } else timerGo(); },
   tclose:()=>{ tmenu=false; renderProj(false); },
+  tbhide:()=>{ barHidden=true; tmenu=false; renderProj(false); },
+  tbshow:()=>{ barHidden=false; renderProj(false); },
   treset:()=>{ timer.left=timer.total; timer.run=false; timer.done=false; renderProj(false); },
   thide:()=>{ Object.assign(timer,{on:false,run:false,done:false,left:timer.total}); tmenu=false; renderProj(false); },
   undo:()=>undoGroups(),
@@ -2353,6 +2360,7 @@ function projKey(e){
   if(k===' '){ e.preventDefault(); doMake(); }
   else if(k==='t') timerGo();
   else if(k==='f') XACT.faces();
+  else if(k==='h'){ barHidden=!barHidden; tmenu=false; renderProj(false); }
 }
 
 /* ---- style panel ---- */
