@@ -398,7 +398,10 @@
   .xfc{flex:none;width:2.1em;height:2.1em;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font:800 .46em/1 var(--sys);color:#fff;border:.06em solid #fff}
   .xttile{align-items:center;justify-content:center;border-radius:1.2cqh}
   .xttile .xtm{font:400 calc(var(--fs)*1.9)/1 'Mouse Memoirs',sans-serif;letter-spacing:.03em;white-space:nowrap}
+  .xttile{cursor:pointer}
   .xttile small{font:600 calc(var(--fs)*.32) var(--sys);opacity:.75}
+  .xring{cursor:pointer}
+  .xtmenu .tclose{background:rgba(255,255,255,.22)}
   .xtm.run{color:#ffd400}
   .xtm.done{animation:xblink .6s steps(2) infinite;color:#ff6b5e}
   @keyframes xblink{50%{opacity:.25}}
@@ -2135,7 +2138,7 @@ function loadFonts(list){
   l.href='https://fonts.googleapis.com/css2?'+need.map(f=>'family='+f.replace(/ /g,'+')+(fw(f)!==400?':wght@'+fw(f):'')).join('&')+'&display=swap';
   document.head.appendChild(l);
 }
-if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',()=>xfitSoon());
+if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',()=>{ fontGen++; xfitSoon(); });
 function lum(h){ const n=parseInt(String(h).slice(1),16); return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255; }
 const look=()=>LOOKS.some(l=>l[0]===state.look) ? state.look : 'photo';
 function lookStyle(k){
@@ -2160,6 +2163,7 @@ function updTimer(){
     e.textContent=timer.done ? "Time's up" : fmt(timer.left);
     e.classList.toggle('run',timer.run); e.classList.toggle('done',timer.done);
   });
+  document.querySelectorAll('.xscreen .xthint').forEach(e=>e.textContent=timer.run ? 'Click to pause' : timer.done ? 'Click to start again' : 'Click to start');
   document.querySelectorAll('.xscreen .xarc').forEach(a=>a.style.strokeDashoffset=276.5*(1-timer.left/timer.total));
   document.querySelectorAll('.xscreen .xgo').forEach(b=>b.textContent=timer.run ? 'Pause timer' : 'Start timer');
   document.querySelectorAll('.xscreen [data-x=tset]').forEach(b=>b.classList.toggle('on', timer.total===+b.dataset.s));
@@ -2183,7 +2187,7 @@ function xtoolbar(){
   return '<div class="xtb">'+
     (tmenu ? '<div class="xtmenu">'+[1,2,3,5,10,15].map(m=>'<button data-x="tset" data-s="'+m*60+'" class="'+(timer.on&&timer.total===m*60?'on':'')+'">'+m+' min</button>').join('')+
       '<button data-x="tadd">+1 min</button><button data-x="tgo">'+(timer.run?'Pause':'Start')+'</button><button data-x="treset">Reset</button>'+
-      (timer.on && look()!=='panel' ? '<button data-x="thide">Hide timer</button>' : '')+'</div>' : '')+
+      (timer.on && look()!=='panel' ? '<button data-x="thide">Hide timer</button>' : '')+'<button data-x="tclose" class="tclose">Close &times;</button></div>' : '')+
     '<button class="mk" data-x="make">Make groups</button>'+
     '<button data-x="faces" aria-pressed="'+facesOn()+'">Faces</button>'+
     (look()!=='panel' ? '<button data-x="tmenu" aria-pressed="'+tmenu+'">Timer</button>' : '')+
@@ -2211,8 +2215,8 @@ function drawScreen(scr, gs, live, animate){
     g.map(s=>'<li class="xnm'+(live&&selId===s.id?' sel':'')+(animate?' pop':'')+'"'+(live?' draggable="true"':'')+' data-sid="'+escapeHtml(s.id||'')+'"'+
       (animate?' style="animation-delay:'+(Math.random()*600|0)+'ms"':'')+'>'+(facesOn()?faceHTML(s,'xfc'):'')+'<span class="xt">'+escapeHtml(s.name)+'</span></li>').join('')+
     '</ul></div>').join('');
-  const tile=live && timer.on && k!=='panel' && gs.length ? '<div class="xpc xttile"><div class="xtm"></div><small>Timer</small></div>' : '';
-  const side=k==='panel' ? '<aside class="xside"><div class="xring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="rgba(128,128,128,.25)"/>'+
+  const tile=live && timer.on && k!=='panel' && gs.length ? '<div class="xpc xttile" data-x="tgo"><div class="xtm"></div><small class="xthint"></small></div>' : '';
+  const side=k==='panel' ? '<aside class="xside"><div class="xring" data-x="tgo"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="rgba(128,128,128,.25)"/>'+
     '<circle class="xarc" cx="50" cy="50" r="44" stroke="#ffd400" stroke-linecap="round" stroke-dasharray="276.5"/></svg><div class="xtm"></div></div>'+
     '<button data-x="tgo" class="xgo"></button>'+
     '<div class="xmins">'+[1,2,3,5,10,15].map(m=>'<button data-x="tset" data-s="'+m*60+'">'+m+' min</button>').join('')+'</div>'+
@@ -2263,20 +2267,46 @@ function xfits(gb){
   for(const p of gb.children) if(p.scrollHeight>p.clientHeight+1 || p.scrollWidth>p.clientWidth+1) return false;
   return true;
 }
+/* Each check makes the browser lay the whole screen out again, which is slow on
+   school laptops, so: remember the answer and reuse it when nothing changed, try
+   the most likely arrangement first, and drop any other arrangement with a single
+   check when it can't beat the best size found so far. */
+const fitMemo=new WeakMap(); let fontGen=0;
 function xfit(scr){
   const gb=scr && scr.querySelector('.xgb'); if(!gb || !gb.children.length || !gb.clientHeight) return;
-  const items=gb.children.length, H=gb.clientHeight; let best=null;
+  const items=gb.children.length, W=gb.clientWidth, H=gb.clientHeight;
+  const sig=[W,H,items,fontGen,scr.className,scr.getAttribute('style'),
+    [...gb.querySelectorAll('.xt,.xph span')].map(t=>t.textContent).join('|')].join('~');
+  const set=(c,rows,fs)=>{ gb.style.setProperty('--cols',c); gb.style.setProperty('--rows',rows); gb.style.setProperty('--fs',fs+'px'); };
+  const m=fitMemo.get(scr);
+  if(m && m.sig===sig){ set(m.c,m.rows,m.fs); return; }
+  // a rough guess of how big the names could be in each arrangement, to try the best first
+  const uls=[...gb.querySelectorAll('.xul')];
+  const maxG=Math.max(1,...uls.map(u=>u.children.length));
+  const maxChars=Math.max(4,...[...gb.querySelectorAll('.xt')].map(t=>t.textContent.length));
+  const configs=[];
   for(let c=1;c<=items;c++){
     const rows=Math.ceil(items/c);
     if(c>1 && Math.ceil(items/(c-1))===rows) continue;     // same rows, narrower boxes: never better
-    gb.style.setProperty('--cols',c); gb.style.setProperty('--rows',rows);
-    let lo=4, hi=Math.max(8,H/rows), ok=4;
-    for(let i=0;i<13;i++){ const mid=(lo+hi)/2; gb.style.setProperty('--fs',mid+'px'); if(xfits(gb)){ ok=mid; lo=mid; } else hi=mid; }
-    if(!best || ok>best.fs) best={fs:ok,c,rows};
+    configs.push({c,rows,guess:Math.min((W/c)/(maxChars*.62+2.4),(H/rows)/((maxG+1.4)*1.2))});
   }
-  gb.style.setProperty('--cols',best.c); gb.style.setProperty('--rows',best.rows);
-  let fs=Math.floor(best.fs); gb.style.setProperty('--fs',fs+'px');
+  configs.sort((a,b)=>b.guess-a.guess);
+  let best=null;
+  for(const k of configs){
+    const top=Math.max(8,H/k.rows);
+    let lo=4, hi=top, ok=4, steps=10;
+    if(best){
+      if(best.fs+1>=top) continue;
+      set(k.c,k.rows,best.fs+1); if(!xfits(gb)) continue;   // can't beat the best: one check and move on
+      lo=ok=best.fs+1; steps=7;
+    }
+    gb.style.setProperty('--cols',k.c); gb.style.setProperty('--rows',k.rows);
+    for(let i=0;i<steps;i++){ const mid=(lo+hi)/2; gb.style.setProperty('--fs',mid+'px'); if(xfits(gb)){ ok=mid; lo=mid; } else hi=mid; }
+    if(!best || ok>best.fs) best={fs:ok,c:k.c,rows:k.rows};
+  }
+  let fs=Math.floor(best.fs); set(best.c,best.rows,fs);
   while(fs>4 && !xfits(gb)){ fs--; gb.style.setProperty('--fs',fs+'px'); }   // font rounding safety net
+  fitMemo.set(scr,{sig,c:best.c,rows:best.rows,fs});
 }
 let xfitQ=0;
 function xfitSoon(){
@@ -2293,7 +2323,8 @@ const XACT={
   tmenu:()=>{ tmenu=!tmenu; renderProj(false); },
   tset:b=>{ timer.total=timer.left=+b.dataset.s; timer.run=false; timer.done=false; timer.on=true; renderProj(false); },
   tadd:()=>{ timer.total+=60; timer.left+=60; timer.done=false; timer.on=true; if(timer.run) timer.end+=60000; renderProj(false); },
-  tgo:()=>timerGo(),
+  tgo:b=>{ if(b && b.closest('.xtmenu')){ tmenu=false; timerGo(); renderProj(false); } else timerGo(); },
+  tclose:()=>{ tmenu=false; renderProj(false); },
   treset:()=>{ timer.left=timer.total; timer.run=false; timer.done=false; renderProj(false); },
   thide:()=>{ Object.assign(timer,{on:false,run:false,done:false,left:timer.total}); tmenu=false; renderProj(false); },
   undo:()=>undoGroups(),
@@ -2303,7 +2334,11 @@ const XACT={
   },
   exit:()=>setProj(false)
 };
-$('gscreen').addEventListener('click',e=>{ const b=e.target.closest('[data-x]'); if(b && XACT[b.dataset.x]) XACT[b.dataset.x](b); });
+$('gscreen').addEventListener('click',e=>{
+  const b=e.target.closest('[data-x]');
+  if(b && XACT[b.dataset.x]) XACT[b.dataset.x](b);
+  if(tmenu && !e.target.closest('.xtb')){ tmenu=false; renderProj(false); }
+});
 document.addEventListener('fullscreenchange',()=>{ if(projOpen()) renderProj(false); });
 let idleT=null;
 $('gproj').addEventListener('pointermove',()=>{
