@@ -1308,9 +1308,16 @@ function makeGroups(students, n, prev){
   }
   const ordered = [...buckets.entries()].sort((a,b)=>b[1].length-a[1].length);
 
+  /* Even sizes come first: every group gets `base` students and only `extra`
+     groups get one more (34 in 8 groups: six of 4 and two of 5). Keep-apart
+     numbers and last time's partners decide among the groups that still have room. */
+  const base=Math.floor(students.length/n), extra=students.length%n;
+  const roomy=i=>groups[i].length<base || (groups[i].length===base && groups.filter(g=>g.length>base).length<extra);
+
   function place(s, tier){
     let best=-1, bestScore=Infinity;
     for(const i of shuffle(groups.map((_,i)=>i))){
+      if(!roomy(i)) continue;
       const dup  = tier ? (seen[i][tier]||0) : 0;
       const score = dup*1e6 + groups[i].length*1e3 + repeats(i,s);
       if(score < bestScore){ bestScore=score; best=i; }
