@@ -401,6 +401,8 @@
   .xttile{cursor:pointer}
   .xttile small{font:600 calc(var(--fs)*.32) var(--sys);opacity:.75}
   .xring{cursor:pointer}
+  .xtx{position:absolute;top:.25em;right:.25em;width:1.5em;height:1.5em;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:inherit;background:color-mix(in srgb,currentColor 16%,transparent);font:700 max(18px,calc(var(--fs)*.55))/1 var(--sys)}
+  .xtx:hover{background:color-mix(in srgb,currentColor 30%,transparent)}
   .xtmenu .tclose{background:rgba(255,255,255,.22)}
   .xtm.run{color:#ffd400}
   .xtm.done{animation:xblink .6s steps(2) infinite;color:#ff6b5e}
@@ -2187,7 +2189,7 @@ function xtoolbar(){
   return '<div class="xtb">'+
     (tmenu ? '<div class="xtmenu">'+[1,2,3,5,10,15].map(m=>'<button data-x="tset" data-s="'+m*60+'" class="'+(timer.on&&timer.total===m*60?'on':'')+'">'+m+' min</button>').join('')+
       '<button data-x="tadd">+1 min</button><button data-x="tgo">'+(timer.run?'Pause':'Start')+'</button><button data-x="treset">Reset</button>'+
-      (timer.on && look()!=='panel' ? '<button data-x="thide">Hide timer</button>' : '')+'<button data-x="tclose" class="tclose">Close &times;</button></div>' : '')+
+      (timer.on && look()!=='panel' ? '<button data-x="thide">Hide timer</button>' : '')+'<button data-x="tclose" class="tclose">Close menu</button></div>' : '')+
     '<button class="mk" data-x="make">Make groups</button>'+
     '<button data-x="faces" aria-pressed="'+facesOn()+'">Faces</button>'+
     (look()!=='panel' ? '<button data-x="tmenu" aria-pressed="'+tmenu+'">Timer</button>' : '')+
@@ -2215,7 +2217,7 @@ function drawScreen(scr, gs, live, animate){
     g.map(s=>'<li class="xnm'+(live&&selId===s.id?' sel':'')+(animate?' pop':'')+'"'+(live?' draggable="true"':'')+' data-sid="'+escapeHtml(s.id||'')+'"'+
       (animate?' style="animation-delay:'+(Math.random()*600|0)+'ms"':'')+'>'+(facesOn()?faceHTML(s,'xfc'):'')+'<span class="xt">'+escapeHtml(s.name)+'</span></li>').join('')+
     '</ul></div>').join('');
-  const tile=live && timer.on && k!=='panel' && gs.length ? '<div class="xpc xttile" data-x="tgo"><div class="xtm"></div><small class="xthint"></small></div>' : '';
+  const tile=live && timer.on && k!=='panel' && gs.length ? '<div class="xpc xttile" data-x="tgo"><button class="xtx" data-x="thide" title="Close the timer" aria-label="Close the timer">&times;</button><div class="xtm"></div><small class="xthint"></small></div>' : '';
   const side=k==='panel' ? '<aside class="xside"><div class="xring" data-x="tgo"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="rgba(128,128,128,.25)"/>'+
     '<circle class="xarc" cx="50" cy="50" r="44" stroke="#ffd400" stroke-linecap="round" stroke-dasharray="276.5"/></svg><div class="xtm"></div></div>'+
     '<button data-x="tgo" class="xgo"></button>'+
